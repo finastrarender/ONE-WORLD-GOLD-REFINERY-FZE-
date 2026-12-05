@@ -14,7 +14,7 @@ export default function Footer({ page, go }) {
       <div className="foot">
         <div className="foot-top">
           <div className="foot-brand">
-            <Link to="home" go={go} className="foot-logo"><span>Au</span>One World</Link>
+            <Link to="home" go={go} className="foot-logo" aria-label="One World Gold Refinery home"><img src="images/one-world-logo-light.svg" alt="One World Gold Refinery" /></Link>
             <p className="foot-about">Unworked gold and precious metals trading, and gold refining — built on disciplined processes and responsible conduct.</p>
             <div className="socials">{social.map((x) => <a key={x.label} href={x.href} aria-label={x.label}>{x.icon}</a>)}</div>
           </div>

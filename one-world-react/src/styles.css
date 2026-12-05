@@ -42,8 +42,8 @@ img{max-width:100%;display:block}
 /* nav */
 .navbar{position:fixed;top:18px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px}
 .navbar-inner{display:flex;align-items:center;gap:28px;padding:7px 7px 7px 18px;border-radius:16px;background:rgba(14,13,11,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 40px rgba(0,0,0,.5)}
-.logo{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;letter-spacing:-.01em}
-.logo-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#fff27a,#f5c518 50%,#c98a04);display:grid;place-items:center;color:#140f00;font-size:11px;font-weight:700}
+.logo{display:flex;align-items:center;flex:none}
+.logo img{display:block;width:142px;height:auto}
 .navlinks{display:flex;gap:4px}
 .navlinks a{padding:8px 12px;border-radius:8px;font-size:14px;color:#b9b4a8;transition:color .2s,background .2s}
 .navlinks a:hover{color:#fff}
@@ -182,8 +182,8 @@ img{max-width:100%;display:block}
 .foot:before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,197,24,.07),rgba(0,0,0,0) 65%);pointer-events:none}
 .foot>*{position:relative}
 .foot-top{display:grid;grid-template-columns:minmax(260px,1.3fr) repeat(4,minmax(0,1fr));gap:40px}
-.foot-logo{display:flex;align-items:center;gap:11px;font-family:"Cal Sans",Inter,sans-serif;font-size:22px;line-height:1}
-.foot-logo span{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#fff27a,#f5c518 50%,#c98a04);color:#140f00;display:grid;place-items:center;font-size:13px}
+.foot-logo{display:inline-flex;align-items:center}
+.foot-logo img{display:block;width:200px;max-width:100%;height:auto}
 .foot-about{margin:18px 0 22px;font-size:14px;line-height:1.65;color:#a39d90;max-width:300px}
 .socials{display:flex;gap:8px}
 .socials a{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#b9b3a6;display:grid;place-items:center;transition:color .2s,border-color .2s,background .2s}

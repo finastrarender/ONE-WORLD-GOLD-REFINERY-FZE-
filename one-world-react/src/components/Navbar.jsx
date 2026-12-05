@@ -36,7 +36,7 @@ export default function Navbar({ page, go }) {
     <>
       <header className="navbar">
         <div className="navbar-inner">
-          <Link to="home" go={nav} className="logo"><span className="logo-mark">Au</span>One World.</Link>
+          <Link to="home" go={nav} className="logo" aria-label="One World Gold Refinery home"><img src="images/one-world-logo-light.svg" alt="One World Gold Refinery" /></Link>
           <nav className="navlinks" aria-label="Main navigation">
             {MENU.map((m) => m.children
               ? <Dropdown key={m.label} item={m} page={page} nav={nav} />
