@@ -78,9 +78,10 @@
 .sel select:focus,.field select:focus{border-color:var(--gold)}
 .count{margin:22px 0 14px;font-size:13px;color:#8f897c}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.pcard{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
-.pcard:hover{border-color:rgba(245,197,24,.35)}
-.pcard-visual{display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer}
+.pcard{position:relative;border-radius:22px;background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,255,255,.055),rgba(255,255,255,0) 65%),linear-gradient(145deg,#171713,#0b0b09 72%);border:1px solid rgba(255,255,255,.11);overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 38px rgba(0,0,0,.28);transition:border-color .3s,transform .3s,box-shadow .3s}
+.pcard:before{content:"";position:absolute;z-index:2;left:14%;right:14%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,224,102,.7),transparent);opacity:.7;pointer-events:none}
+.pcard:hover{border-color:rgba(245,197,24,.38);transform:translateY(-5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 48px rgba(0,0,0,.42)}
+.pcard-visual{display:block;width:calc(100% - 20px);margin:10px 10px 0;padding:0;border:1px solid rgba(255,255,255,.07);border-radius:15px;background:radial-gradient(ellipse 70% 70% at 50% 55%,rgba(245,197,24,.11),rgba(0,0,0,0) 75%),rgba(0,0,0,.18);cursor:pointer;overflow:hidden}
 .pcard-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
 .ref{font-size:11.5px;letter-spacing:.08em;color:#8f897c;margin:0 0 4px}
 .pcard .pill{font-size:11.5px;padding:4px 10px}
