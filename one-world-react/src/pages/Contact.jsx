@@ -6,10 +6,13 @@ import PageHero from '../components/PageHero.jsx';
 import PrinciplesGrid from '../components/PrinciplesGrid.jsx';
 import FAQ from '../components/FAQ.jsx';
 import CTA from '../components/CTA.jsx';
+import { PRODUCTS } from '../catalog.jsx';
 
-export default function Contact() {
-  const opts = ['Precious Metals Trading', 'Gold Refinery', 'Business Partnership', 'General Enquiry'];
-  const [pick, setPick] = useState('Gold Refinery');
+export default function Contact({ preset, quote = [], toggleQuote, setQuote, go }) {
+  const opts = ['Product Quotation', 'Trade Enquiry', 'Precious Metals Trading', 'Gold Refinery', 'Custom Product Request', 'Business Partnership', 'Document Request', 'General Enquiry'];
+  const start = (preset && preset.interest) || (quote.length ? 'Product Quotation' : 'General Enquiry');
+  const [pick, setPick] = useState(opts.includes(start) ? start : 'General Enquiry');
+  const items = quote.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
   const [sent, setSent] = useState(false);
   return (
     <>
@@ -33,7 +36,7 @@ export default function Contact() {
               </div>
               <div className="side-photo" style={{ height: 300 }}><img className="photo" src="images/contact-side.jpg" alt="Office overlooking the Dubai skyline at dusk, with a gold bar on the desk" loading="lazy" /></div>
             </div>
-            <form className="form reveal" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
+            <form className="form reveal" onSubmit={(e) => { e.preventDefault(); setSent(true); if (setQuote) setQuote([]); }}>
               {sent ? (
                 <div className="success" role="status">
                   <span className="icon-gold" style={{ width: 64, height: 64 }}>{I.check}</span>
@@ -53,7 +56,21 @@ export default function Contact() {
                       <legend style={{ fontSize: 13, color: '#cfc9bb', marginBottom: 8, padding: 0 }}>Area of interest</legend>
                       <div className="choices">{opts.map((o) => <button type="button" key={o} className={'choice' + (pick === o ? ' on' : '')} aria-pressed={pick === o} onClick={() => setPick(o)}>{o}</button>)}</div>
                     </fieldset>
-                    <div className="field full"><label htmlFor="msg">Message</label><textarea id="msg" required placeholder="Tell us briefly how we can assist…"></textarea></div>
+                    {items.length > 0 && (
+                      <div className="field full">
+                        <span className="qlist-label">Products for quotation ({items.length})</span>
+                        <ul className="qlist">
+                          {items.map((p) => (
+                            <li key={p.id}><span><b>{p.name}</b><small>{p.ref} · {p.fineness}</small></span>
+                              <label className="qty"><span>Qty</span><input type="number" min="1" defaultValue="1" aria-label={'Quantity for ' + p.name} /></label>
+                              <button type="button" className="qx" aria-label={'Remove ' + p.name} onClick={() => toggleQuote(p.id)}>{I.plus}</button>
+                            </li>
+                          ))}
+                        </ul>
+                        <button type="button" className="link-btn" style={{ alignSelf: 'flex-start' }} onClick={() => go('products')}>+ Add more products</button>
+                      </div>
+                    )}
+                    <div className="field full"><label htmlFor="msg">Message</label><textarea id="msg" required defaultValue={(preset && preset.message) || ''} placeholder={pick === 'Custom Product Request' ? 'Metal, weight, fineness, quantity and any design or packaging requirements…' : 'Tell us briefly how we can assist…'}></textarea></div>
                   </div>
                   <button className="btn btn-gold" type="submit" style={{ marginTop: 22 }}>{I.spark}Send Enquiry</button>
                 </>

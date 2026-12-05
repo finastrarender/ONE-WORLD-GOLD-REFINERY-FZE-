@@ -1,20 +1,35 @@
 import { useState, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import { PAGES } from './data.jsx';
+import { PAGES, I } from './data.jsx';
+import { PRODUCTS } from './catalog.jsx';
 import { useReveal } from './components/ui.jsx';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Activities from './pages/Activities.jsx';
+import Products from './pages/Products.jsx';
+import Collections from './pages/Collections.jsx';
+import Accreditations from './pages/Accreditations.jsx';
+import Policies from './pages/Policies.jsx';
 import Contact from './pages/Contact.jsx';
+
+const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, accreditations: Accreditations, policies: Policies, contact: Contact };
+
+function loadQuote() {
+  try { const v = JSON.parse(window.localStorage.getItem('owgr-quote') || '[]'); return Array.isArray(v) ? v.filter((id) => PRODUCTS.some((p) => p.id === id)) : []; } catch (e) { return []; }
+}
 
 export default function App() {
   const read = () => { const h = window.location.hash.replace('#', ''); return PAGES.some((p) => p.id === h) ? h : 'home'; };
   const [page, setPage] = useState(read);
-  useEffect(() => { const f = () => setPage(read()); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  const [preset, setPreset] = useState(null);
+  const [quote, setQuote] = useState(loadQuote);
+  useEffect(() => { const f = () => { setPreset(null); setPage(read()); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  useEffect(() => { try { window.localStorage.setItem('owgr-quote', JSON.stringify(quote)); } catch (e) {} }, [quote]);
+
   const lenisRef = useRef(null);
-  // Lenis smooth scroll — skipped if the script didn't load or the visitor prefers reduced motion
+  // Lenis smooth scroll — skipped if the visitor prefers reduced motion
   useEffect(() => {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
@@ -25,20 +40,41 @@ export default function App() {
     id = requestAnimationFrame(raf);
     return () => { cancelAnimationFrame(id); lenis.destroy(); lenisRef.current = null; };
   }, []);
-  const go = (id) => {
+
+  /* go('products', { category: 'cast' }) — switch page, optionally with a preset (filter, enquiry type) */
+  const go = (id, opts) => {
     try { window.history.pushState(null, '', '#' + id); } catch (e) {}
+    setPreset(opts || null);
     setPage(id);
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   };
+  const scrollToId = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: -110 });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 110, behavior: 'smooth' });
+  };
+  const toggleQuote = (pid) => setQuote((q) => (q.includes(pid) ? q.filter((x) => x !== pid) : [...q, pid]));
+
   // page height changes when switching pages: let Lenis re-measure
   useEffect(() => { if (lenisRef.current) requestAnimationFrame(() => lenisRef.current && lenisRef.current.resize()); }, [page]);
   useReveal();
-  const View = { home: Home, about: About, activities: Activities, contact: Contact }[page];
+
+  const View = VIEWS[page] || Home;
   return (
     <>
       <Navbar page={page} go={go} />
-      <main key={page}><View go={go} /></main>
+      <main key={page + JSON.stringify(preset)}>
+        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} />
+      </main>
+      {quote.length > 0 && page !== 'contact' && (
+        <div className="quote-bar" role="status">
+          <span className="qb-count">{quote.length}</span>
+          <span className="qb-text">{quote.length === 1 ? 'product' : 'products'} in your quotation list</span>
+          <button className="btn btn-gold" onClick={() => go('contact', { interest: 'Product Quotation' })}>{I.spark}Request Quotation</button>
+        </div>
+      )}
       <Footer page={page} go={go} />
     </>
   );

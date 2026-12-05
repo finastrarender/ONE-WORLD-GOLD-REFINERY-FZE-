@@ -6,6 +6,8 @@ import PageHero from '../components/PageHero.jsx';
 import PrinciplesGrid from '../components/PrinciplesGrid.jsx';
 import FAQ from '../components/FAQ.jsx';
 import CTA from '../components/CTA.jsx';
+import { CATEGORIES, PRODUCTS } from '../catalog.jsx';
+import ProductVisual from '../components/ProductVisual.jsx';
 
 export default function Home({ go }) {
   return (
@@ -75,6 +77,44 @@ export default function Home({ go }) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 20 }}>
+        <div className="wrap">
+          <div className="cat-head reveal">
+            <div><Tag>Our products</Tag><h2 className="h2" style={{ marginTop: 16 }}>Precious metals, refined with purpose</h2></div>
+            <Link to="products" go={go} className="btn btn-ghost">View All Products {I.arrow}</Link>
+          </div>
+          <div className="cat-grid cat-grid-sm">
+            {CATEGORIES.map((c, i) => {
+              const sample = PRODUCTS.find((p) => p.category === c.id);
+              return (
+                <button key={c.id} className="cat-card reveal" style={{ transitionDelay: (i % 3) * 70 + 'ms' }} onClick={() => go('products', { category: c.id })}>
+                  <ProductVisual type={sample.type} metal={sample.metal} label={c.id === 'investment' ? '10 g' : c.id === 'cast' || c.id === 'silver' ? '1 kg' : 'Custom'} size="sm" />
+                  <span className="cat-no">{c.no}</span>
+                  <h3 className="h3">{c.short}</h3>
+                  <p>{c.desc}</p>
+                  <span className="cat-link">Explore {I.arrow}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 20 }}>
+        <div className="wrap grid2">
+          <button className="trust reveal" onClick={() => go('accreditations')}>
+            <span className="icon-gold">{I.award}</span>
+            <div><h3 className="h3">Accreditations & Standards</h3><p>Quality assurance, certifications and regulatory compliance.</p></div>
+            <span className="trust-arrow">{I.arrow}</span>
+          </button>
+          <button className="trust reveal" style={{ transitionDelay: '80ms' }} onClick={() => go('policies')}>
+            <span className="icon-gold">{I.shield}</span>
+            <div><h3 className="h3">Policies & Governance</h3><p>Responsible sourcing, AML/CFT, KYC and confidential reporting.</p></div>
+            <span className="trust-arrow">{I.arrow}</span>
+          </button>
         </div>
       </section>
 

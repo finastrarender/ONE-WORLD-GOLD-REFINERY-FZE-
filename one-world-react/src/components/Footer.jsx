@@ -19,22 +19,26 @@ export default function Footer({ page, go }) {
             <div className="socials">{social.map((x) => <a key={x.label} href={x.href} aria-label={x.label}>{x.icon}</a>)}</div>
           </div>
           <div className="foot-col">
-            <h4>Pages</h4>
-            {PAGES.map((p) => <Link key={p.id} to={p.id} go={go} className={page === p.id ? 'active' : ''}>{p.label}</Link>)}
+            <h4>Company</h4>
+            <Link to="home" go={go} className={page === 'home' ? 'active' : ''}>Home</Link>
+            <Link to="about" go={go} className={page === 'about' ? 'active' : ''}>About</Link>
+            <Link to="activities" go={go} className={page === 'activities' ? 'active' : ''}>Activities</Link>
+            <Link to="contact" go={go} className={page === 'contact' ? 'active' : ''}>Contact Us</Link>
           </div>
           <div className="foot-col">
-            <h4>Activities</h4>
-            <Link to="activities" go={go}>Metals Trading</Link>
-            <Link to="activities" go={go}>Gold Refinery</Link>
-            <Link to="activities" go={go}>Our Process</Link>
-            <Link to="about" go={go}>Our Commitment</Link>
+            <h4>Products</h4>
+            <Link to="products" go={go} className={page === 'products' ? 'active' : ''}>All Products</Link>
+            <Link to="collections" go={go} className={page === 'collections' ? 'active' : ''}>Collections</Link>
+            <Link to="products" go={(id) => go(id, { category: 'investment' })}>Investment Bullion</Link>
+            <Link to="products" go={(id) => go(id, { category: 'cast' })}>Cast Bars</Link>
+            <Link to="products" go={(id) => go(id, { category: 'custom' })}>Custom Products</Link>
           </div>
           <div className="foot-col">
-            <h4>Enquiries</h4>
-            <Link to="contact" go={go}>Trading Enquiry</Link>
-            <Link to="contact" go={go}>Refining Enquiry</Link>
-            <Link to="contact" go={go}>Partnerships</Link>
-            <Link to="contact" go={go}>General Enquiry</Link>
+            <h4>Compliance</h4>
+            <Link to="accreditations" go={go} className={page === 'accreditations' ? 'active' : ''}>Accreditations</Link>
+            <Link to="policies" go={go} className={page === 'policies' ? 'active' : ''}>Policies & Governance</Link>
+            <Link to="contact" go={(id) => go(id, { interest: 'Product Quotation' })}>Request a Quotation</Link>
+            <Link to="contact" go={(id) => go(id, { interest: 'Trade Enquiry' })}>Trade Enquiry</Link>
           </div>
           <div className="foot-col">
             <h4>Contact</h4>
@@ -48,9 +52,9 @@ export default function Footer({ page, go }) {
         <div className="foot-bottom">
           <span>© 2026 One World Gold Refinery FZE. Made with <span style={{ color: 'var(--gold)' }}>♥</span> in the UAE</span>
           <nav aria-label="Footer">
-            <Link to="about" go={go}>About</Link><i></i>
-            <Link to="activities" go={go}>Activities</Link><i></i>
-            <Link to="contact" go={go}>Contact</Link>
+            <Link to="policies" go={go}>Policies</Link><i></i>
+            <Link to="accreditations" go={go}>Accreditations</Link><i></i>
+            <Link to="policies" go={(id) => go(id)}>Speak Up</Link>
           </nav>
         </div>
       </div>

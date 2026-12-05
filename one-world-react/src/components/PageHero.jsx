@@ -3,7 +3,7 @@ import { I, PAGES, PRINCIPLES, STEPS, FAQS, BANNER_VIDEOS, FALLBACK_VIDEO, BANNE
 import { Tag, Link, Ingot, useReveal } from './ui.jsx';
 import HeroVideo from './HeroVideo.jsx';
 
-export default function PageHero({ tag, title, text, page }) {
+export default function PageHero({ tag, title, text, page, children }) {
   return (
     <section className="curtain hero-sm has-video">
       <HeroVideo page={page} />
@@ -11,6 +11,7 @@ export default function PageHero({ tag, title, text, page }) {
         <Tag>{tag}</Tag>
         <h1 className="h1" style={{ marginTop: 22, maxWidth: 820, marginLeft: 'auto', marginRight: 'auto' }}>{title}</h1>
         <p className="lead" style={{ maxWidth: 580, marginLeft: 'auto', marginRight: 'auto' }}>{text}</p>
+        {children}
       </div>
     </section>
   );

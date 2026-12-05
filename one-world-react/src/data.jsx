@@ -8,14 +8,22 @@ export const BANNER_VIDEOS = {
   home: 'hero-gold.mp4',
   about: 'videos/about-hero.mp4',
   activities: 'videos/activities-hero.mp4',
-  contact: 'videos/contact-hero.mp4'
+  contact: 'videos/contact-hero.mp4',
+  products: 'hero-gold.mp4',
+  collections: 'videos/activities-hero.mp4',
+  accreditations: 'videos/about-hero.mp4',
+  policies: 'videos/contact-hero.mp4'
 };
 export const FALLBACK_VIDEO = 'hero-gold.mp4';
 export const BANNER_POSTERS = { // still images shown while each video loads
   home: 'hero-gold-poster.jpg',
   about: 'videos/about-hero-poster.jpg',
   activities: 'videos/activities-hero-poster.jpg',
-  contact: 'videos/contact-hero-poster.jpg'
+  contact: 'videos/contact-hero-poster.jpg',
+  products: 'hero-gold-poster.jpg',
+  collections: 'videos/activities-hero-poster.jpg',
+  accreditations: 'videos/about-hero-poster.jpg',
+  policies: 'videos/contact-hero-poster.jpg'
 };
 
 /* ---------- icons ---------- */
@@ -36,7 +44,15 @@ export const I = {
   phone: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a1 1 0 01-1 1A16 16 0 014 5a1 1 0 011-1z"/></svg>,
   pin: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>,
   plus: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>,
-  menu: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  menu: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>,
+  chevron: <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>,
+  download: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>,
+  lock: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>,
+  leaf: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M5 19c8 0 14-6 14-15C10 4 5 9 5 15v4zM5 19l7-7"/></svg>,
+  users: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg>,
+  globe: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>,
+  award: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>,
+  speak: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
 };
 
 /* ---------- shared content ---------- */
@@ -44,6 +60,25 @@ export const PAGES = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'activities', label: 'Activities' },
+  { id: 'products', label: 'All Products' },
+  { id: 'collections', label: 'Collections' },
+  { id: 'accreditations', label: 'Accreditations & Standards' },
+  { id: 'policies', label: 'Policies & Governance' },
+  { id: 'contact', label: 'Contact Us' }
+];
+/* Main menu: plain links and dropdown groups */
+export const MENU = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'activities', label: 'Activities' },
+  { label: 'Products', children: [
+    { id: 'products', label: 'All Products', d: 'Bullion, granules and precious metals' },
+    { id: 'collections', label: 'Collections', d: 'Minted, cast, special editions and custom' }
+  ] },
+  { label: 'Compliance', children: [
+    { id: 'accreditations', label: 'Accreditations & Standards', d: 'Quality, certifications and compliance' },
+    { id: 'policies', label: 'Policies & Governance', d: 'Responsible business and Speak Up' }
+  ] },
   { id: 'contact', label: 'Contact Us' }
 ];
 export const PRINCIPLES = [
