@@ -100,9 +100,7 @@ export const COLLECTIONS = [
 
 /* Accreditations: fill these with real certificates only. Leave the arrays empty to hide the cards. */
 export const CERTIFICATES = [
-  { name: '[Certificate name]', body: '[Issuing body]', number: '[Certificate no.]', valid: '[Valid until]' },
-  { name: '[Certificate name]', body: '[Issuing body]', number: '[Certificate no.]', valid: '[Valid until]' },
-  { name: '[Certificate name]', body: '[Issuing body]', number: '[Certificate no.]', valid: '[Valid until]' }
+  // Add verified certificates here to display the certification section.
 ];
 export const MEMBERSHIPS = [
   { name: '[Membership or approval]', org: '[Organisation]', status: '[Member / Approved / Accredited]' },
