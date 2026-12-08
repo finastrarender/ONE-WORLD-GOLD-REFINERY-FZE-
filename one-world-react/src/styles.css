@@ -256,6 +256,11 @@ img{max-width:100%;display:block}
 .opening-profile ul{display:flex;flex-direction:column;gap:12px;padding:0;margin:22px 0 0;list-style:none}
 .opening-profile li{display:flex;gap:10px;align-items:flex-start;color:#cfc9bb;font-size:13px}
 .opening-profile .check{width:20px;height:20px}
+.opening-undertaking-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opening-undertaking{padding:26px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.opening-undertaking .opening-step-number{margin-bottom:20px}
+.opening-undertaking p{margin:9px 0 0;color:var(--muted);font-size:14px}
+.opening-legal-note{max-width:780px;margin:20px auto 0;color:#8f897e;text-align:center;font-size:12.5px}
 .opening-cta{padding:28px 0 120px}
 .opening-cta-inner{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:42px;border-radius:22px;background:radial-gradient(ellipse 75% 100% at 100% 100%,rgba(245,197,24,.16),transparent 65%),linear-gradient(140deg,#15130e,#0b0a08);border:1px solid rgba(245,197,24,.2)}
 .opening-cta-inner .h2{margin-top:18px}
@@ -271,7 +276,7 @@ img{max-width:100%;display:block}
   .menu-btn{display:block}
   .navbar-inner{width:100%;justify-content:space-between}
   .grid3{grid-template-columns:1fr 1fr}
-  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout{grid-template-columns:1fr}
+  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-undertaking-grid{grid-template-columns:1fr}
   .sticky-card{position:relative;top:0}
   .opening-intro{position:relative;top:0}
   .opening-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}

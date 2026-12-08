@@ -577,6 +577,12 @@ function AccountOpening({ go }) {
         ['Companies & institutions', 'For incorporated businesses, trading partners, suppliers and other organisations.', ['Company and ownership information', 'Authorised representatives', 'Business activity and expected relationship']],
         ['Individual applicants', 'For individuals seeking to establish an eligible business relationship with our team.', ['Applicant and contact information', 'Identity and residency information', 'Purpose and expected activity']]
     ];
+    const undertakings = [
+        ['Accurate information', 'Provide information and supporting documents that are complete and accurate to the best of your knowledge.'],
+        ['Keep details up to date', 'Notify the team of material changes to company ownership, authorised representatives or contact details.'],
+        ['Support ongoing reviews', 'Respond to reasonable requests for clarification or updated due diligence information.'],
+        ['Follow applicable requirements', 'Conduct the business relationship in line with applicable laws and the terms confirmed during onboarding.']
+    ];
     const start = () => go('contact', {
         interest: 'Account Opening',
         message: 'I would like to enquire about opening an account. Please advise me of the applicable application forms and due diligence requirements.'
@@ -592,6 +598,10 @@ function AccountOpening({ go }) {
         React.createElement("ul", null, details.map((detail) => React.createElement("li", { key: detail },
             React.createElement("span", { className: "check" }, I.check),
             detail)))));
+    const undertakingCards = undertakings.map(([title, text], index) => React.createElement("article", { className: "opening-undertaking reveal", key: title },
+        React.createElement("span", { className: "opening-step-number" }, String(index + 1).padStart(2, '0')),
+        React.createElement("h3", { className: "h3" }, title),
+        React.createElement("p", null, text)));
     return React.createElement(React.Fragment, null,
         React.createElement(PageHero, { page: "account-opening", tag: "Client onboarding", title: "A clear first step towards working together", text: "Start an account-opening enquiry with One World Gold Refinery. Our team will guide you through the information and checks relevant to your business relationship." }),
         React.createElement("section", { className: "section opening-section" },
@@ -613,6 +623,14 @@ function AccountOpening({ go }) {
                             React.createElement("b", null, "Handled with care"),
                             React.createElement("p", null, "Please share sensitive identity or company documents only through the secure channel confirmed by our team.")))),
                 React.createElement("div", { className: "opening-profiles" }, profileCards))),
+        React.createElement("section", { className: "section opening-section opening-undertakings", id: "undertakings" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "section-head reveal" },
+                    React.createElement(Tag, null, "Undertakings"),
+                    React.createElement("h2", { className: "h2" }, "A shared commitment to responsible business"),
+                    React.createElement("p", { className: "lead" }, "As part of onboarding, applicants may be asked to acknowledge responsibilities such as these.")),
+                React.createElement("div", { className: "opening-undertaking-grid" }, undertakingCards),
+                React.createElement("p", { className: "opening-legal-note" }, "These are illustrative categories, not contractual terms. The applicable undertakings and final wording will be provided by our team during account opening."))),
         React.createElement("section", { className: "opening-cta" },
             React.createElement("div", { className: "wrap opening-cta-inner reveal" },
                 React.createElement("div", null,
