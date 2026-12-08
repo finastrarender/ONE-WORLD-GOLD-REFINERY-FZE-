@@ -25,13 +25,6 @@ export default function Home({ go }) {
         </div>
       </section>
 
-      <div className="wrap">
-        <div className="showcase reveal">
-          <img className="photo" src="images/home-showcase.jpg" alt="Stacked gold bars on a workbench in a refinery workshop" />
-          <div className="photo-shade shade-soft" aria-hidden="true"></div>
-        </div>
-      </div>
-
       <div className="wrap" style={{ marginTop: 80 }}>
         <p className="center" style={{ fontSize: 17, fontWeight: 500, marginBottom: 24 }}>Two disciplines. One standard of excellence.</p>
       </div>
