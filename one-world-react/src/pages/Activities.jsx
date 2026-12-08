@@ -10,26 +10,27 @@ import { SERVICES } from '../services.jsx';
 
 export function ServiceDetails({ service, go }) {
   return <>
-    <PageHero page="activities" tag="Our services" title={service.name} text={service.text} />
-    <section className="section" style={{ paddingTop: 20 }}>
+    <section className="section service-detail-page">
       <div className="wrap service-detail-layout">
-        <div className="service-detail-card">
-          <Tag>{service.name}</Tag>
-          <h2 className="h2" style={{ marginTop: 18 }}>How we support your requirement</h2>
-          <p className="lead">{service.intro}</p>
-          <div className="list">{service.points.map((point) => <div key={point}><span className="check">{I.check}</span>{point}</div>)}</div>
-          <p className="service-detail-note">Scope, feasibility, terms and availability are confirmed with our team for each enquiry.</p>
-          <button className="btn btn-gold" onClick={() => go('contact', { interest: service.interest, message: `I would like to enquire about ${service.name}.` })}>{I.spark}Enquire about {service.name}</button>
+        <button className="link-btn service-back-link" onClick={() => go('activities')}>← All services</button>
+        <div className="service-detail-heading"><Tag>Our services</Tag><h1 className="h1">{service.name}</h1><p className="lead">{service.text}</p></div>
+        <div className="service-detail-content">
+          <section className="service-detail-card">
+            <h2 className="h3">Service overview</h2>
+            <p>{service.intro}</p>
+            <h3 className="service-subheading">What to expect</h3>
+            <ul>{service.points.map((point) => <li key={point}><span className="check">{I.check}</span>{point}</li>)}</ul>
+          </section>
+          <aside className="service-enquiry-card">
+            <span className="activity-service-number">GET STARTED</span>
+            <h2 className="h3">Discuss your requirement</h2>
+            <p>{service.prepare}</p>
+            <button className="btn btn-gold" onClick={() => go('contact', { interest: service.interest, message: `I would like to enquire about ${service.name}.` })}>{I.spark}Send an enquiry</button>
+            <small>Scope and feasibility are confirmed with our team for each enquiry.</small>
+          </aside>
         </div>
-        <div className="service-detail-image"><img className="photo" src={service.id === 'bullion-trading' ? 'images/activities-trading.jpg' : 'images/activities-refinery.jpg'} alt="Gold refinery and precious metals service" /></div>
       </div>
-      <div className="wrap service-preparation">
-        <div><Tag>Before you enquire</Tag><h2 className="h2" style={{ marginTop: 16 }}>Helpful details to share</h2><p className="muted">Providing a few details helps our team understand your request and guide the conversation.</p></div>
-        <div className="service-preparation-note"><span className="icon-gold">{I.doc}</span><p>{service.prepare}</p></div>
-      </div>
-      <div className="wrap service-back-wrap"><button className="link-btn" onClick={() => go('activities')}>← All services</button></div>
     </section>
-    <CTA go={go} />
   </>;
 }
 
