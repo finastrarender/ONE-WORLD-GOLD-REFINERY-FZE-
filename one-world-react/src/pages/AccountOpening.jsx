@@ -31,6 +31,16 @@ const SUPPORTING_RESOURCES = [
   { title: 'OECD due diligence guidance', text: 'Guidance for responsible mineral supply chains from conflict-affected and high-risk areas.' }
 ];
 
+const ACCOUNT_CHECKLIST = [
+  { n: '01', title: 'Applicant identity', text: 'Identity and contact details for the applicant and relevant representatives.' },
+  { n: '02', title: 'Business registration', text: 'Current registration or trade licence details and registered office information.' },
+  { n: '03', title: 'Ownership and control', text: 'Ownership structure and beneficial owner information, where applicable.' },
+  { n: '04', title: 'Authorised representatives', text: 'Details and authority of directors, signatories or other representatives.' },
+  { n: '05', title: 'Business profile', text: 'Business activities, expected services and anticipated relationship.' },
+  { n: '06', title: 'Funds and material information', text: 'Source of funds or material information relevant to the proposed activity, when requested.' },
+  { n: '07', title: 'Supply-chain details', text: 'Supplier, origin and traceability information appropriate to the materials and transaction.' }
+];
+
 const ACCOUNT_DOCUMENTS = [
   { n: '08', title: 'Duly completed account opening form', document: 'Account Opening Form' },
   { n: '09', title: 'Duly completed supply chain questionnaire', document: 'Supply Chain Questionnaire' }
@@ -102,6 +112,25 @@ export default function AccountOpening({ go, scrollToId }) {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section opening-section opening-checklist" id="checklist">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <Tag>Indicative checklist</Tag>
+            <h2 className="h2">Supporting information (01–07)</h2>
+            <p className="lead">Depending on your profile and proposed activity, our team may request some of the following information.</p>
+          </div>
+          <div className="opening-checklist-grid">
+            {ACCOUNT_CHECKLIST.map((item) => (
+              <article className="opening-checklist-item reveal" key={item.n}>
+                <span className="opening-step-number">{item.n}</span>
+                <div><h3 className="h3">{item.title}</h3><p>{item.text}</p></div>
+              </article>
+            ))}
+          </div>
+          <p className="opening-legal-note">This list is illustrative, not exhaustive or a final document requirement. The applicable checklist will be confirmed by our compliance team.</p>
         </div>
       </section>
 

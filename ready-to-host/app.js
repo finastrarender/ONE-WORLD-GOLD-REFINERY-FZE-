@@ -584,6 +584,15 @@ function AccountOpening({ go }) {
         ['AML & CFT policy', 'Our framework for financial crime prevention and customer due diligence.'],
         ['OECD due diligence guidance', 'Guidance for responsible mineral supply chains from conflict-affected and high-risk areas.']
     ];
+    const accountChecklist = [
+        ['01', 'Applicant identity', 'Identity and contact details for the applicant and relevant representatives.'],
+        ['02', 'Business registration', 'Current registration or trade licence details and registered office information.'],
+        ['03', 'Ownership and control', 'Ownership structure and beneficial owner information, where applicable.'],
+        ['04', 'Authorised representatives', 'Details and authority of directors, signatories or other representatives.'],
+        ['05', 'Business profile', 'Business activities, expected services and anticipated relationship.'],
+        ['06', 'Funds and material information', 'Source of funds or material information relevant to the proposed activity, when requested.'],
+        ['07', 'Supply-chain details', 'Supplier, origin and traceability information appropriate to the materials and transaction.']
+    ];
     const accountDocuments = [
         ['08', 'Duly completed account opening form', 'Account Opening Form'],
         ['09', 'Duly completed supply chain questionnaire', 'Supply Chain Questionnaire']
@@ -619,6 +628,11 @@ function AccountOpening({ go }) {
             React.createElement("h3", { className: "h3" }, title),
             React.createElement("p", null, text)),
         React.createElement("button", { className: "link-btn", onClick: () => requestDocument(title) }, "Request resource ", I.arrow)));
+    const checklistCards = accountChecklist.map(([n, title, text]) => React.createElement("article", { className: "opening-checklist-item reveal", key: n },
+        React.createElement("span", { className: "opening-step-number" }, n),
+        React.createElement("div", null,
+            React.createElement("h3", { className: "h3" }, title),
+            React.createElement("p", null, text))));
     return React.createElement(React.Fragment, null,
         React.createElement(PageHero, { page: "account-opening", tag: "Client onboarding", title: "A clear first step towards working together", text: "Start an account-opening enquiry with One World Gold Refinery. Our team will guide you through the information and checks relevant to your business relationship." }),
         React.createElement("section", { className: "section opening-section" },
@@ -640,6 +654,14 @@ function AccountOpening({ go }) {
                             React.createElement("b", null, "Handled with care"),
                             React.createElement("p", null, "Please share sensitive identity or company documents only through the secure channel confirmed by our team.")))),
                 React.createElement("div", { className: "opening-profiles" }, profileCards))),
+        React.createElement("section", { className: "section opening-section opening-checklist", id: "checklist" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "section-head reveal" },
+                    React.createElement(Tag, null, "Indicative checklist"),
+                    React.createElement("h2", { className: "h2" }, "Supporting information (01–07)"),
+                    React.createElement("p", { className: "lead" }, "Depending on your profile and proposed activity, our team may request some of the following information.")),
+                React.createElement("div", { className: "opening-checklist-grid" }, checklistCards),
+                React.createElement("p", { className: "opening-legal-note" }, "This list is illustrative, not exhaustive or a final document requirement. The applicable checklist will be confirmed by our compliance team."))),
         React.createElement("section", { className: "section opening-section opening-resources", id: "resources" },
             React.createElement("div", { className: "wrap" },
                 React.createElement("div", { className: "section-head reveal" },

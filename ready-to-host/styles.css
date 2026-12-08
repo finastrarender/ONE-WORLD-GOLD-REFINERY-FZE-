@@ -256,6 +256,18 @@ img{max-width:100%;display:block}
 .opening-profile ul{display:flex;flex-direction:column;gap:12px;padding:0;margin:22px 0 0;list-style:none}
 .opening-profile li{display:flex;gap:10px;align-items:flex-start;color:#cfc9bb;font-size:13px}
 .opening-profile .check{width:20px;height:20px}
+.opening-checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opening-checklist-item{display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.opening-checklist-item .opening-step-number{margin:0;flex:none}
+.opening-checklist-item .h3{font-size:17px}
+.opening-checklist-item p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.opening-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opening-resource{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.opening-resource .icon-gold{width:42px;height:42px}
+.opening-resource-copy .h3{font-size:17px}
+.opening-resource-copy p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.opening-resource .link-btn{grid-column:2;justify-self:start;margin-top:3px}
+.opening-legal-note{max-width:780px;margin:20px auto 0;color:#8f897e;text-align:center;font-size:12.5px}
 .opening-documents-list{display:flex;flex-direction:column;gap:14px;max-width:920px;margin:0 auto}
 .opening-document{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:24px;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .opening-document-number{width:76px;height:76px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(180deg,#fff27a,#f5c518 50%,#d99a06);color:#140f00;font-size:34px;font-weight:600;line-height:1}
@@ -275,7 +287,7 @@ img{max-width:100%;display:block}
   .menu-btn{display:block}
   .navbar-inner{width:100%;justify-content:space-between}
   .grid3{grid-template-columns:1fr 1fr}
-  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-undertaking-grid{grid-template-columns:1fr}
+  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-resource-grid,.opening-checklist-grid{grid-template-columns:1fr}
   .sticky-card{position:relative;top:0}
   .opening-intro{position:relative;top:0}
   .opening-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}
