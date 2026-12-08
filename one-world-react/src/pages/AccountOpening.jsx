@@ -23,17 +23,19 @@ const PROFILES = [
   }
 ];
 
-const UNDERTAKINGS = [
-  { title: 'Accurate information', text: 'Provide information and supporting documents that are complete and accurate to the best of your knowledge.' },
-  { title: 'Keep details up to date', text: 'Notify the team of material changes to company ownership, authorised representatives or contact details.' },
-  { title: 'Support ongoing reviews', text: 'Respond to reasonable requests for clarification or updated due diligence information.' },
-  { title: 'Follow applicable requirements', text: 'Conduct the business relationship in line with applicable laws and the terms confirmed during onboarding.' }
+const ACCOUNT_DOCUMENTS = [
+  { n: '08', title: 'Duly completed account opening form', document: 'Account Opening Form' },
+  { n: '09', title: 'Duly completed supply chain questionnaire', document: 'Supply Chain Questionnaire' }
 ];
 
 export default function AccountOpening({ go, scrollToId }) {
   const startEnquiry = () => go('contact', {
     interest: 'Account Opening',
     message: 'I would like to enquire about opening an account. Please advise me of the applicable application forms and due diligence requirements.'
+  });
+  const requestDocument = (document) => go('contact', {
+    interest: 'Document Request',
+    message: `Please share the latest approved ${document}.`
   });
 
   return (
@@ -95,23 +97,25 @@ export default function AccountOpening({ go, scrollToId }) {
         </div>
       </section>
 
-      <section className="section opening-section opening-undertakings" id="undertakings">
+      <section className="section opening-section opening-documents" id="undertakings">
         <div className="wrap">
           <div className="section-head reveal">
             <Tag>Undertakings</Tag>
-            <h2 className="h2">A shared commitment to responsible business</h2>
-            <p className="lead">As part of onboarding, applicants may be asked to acknowledge responsibilities such as these.</p>
+            <h2 className="h2">Documents to complete</h2>
+            <p className="lead">Request the current approved forms from our team before completing your account-opening documents.</p>
           </div>
-          <div className="opening-undertaking-grid">
-            {UNDERTAKINGS.map((item, index) => (
-              <article className="opening-undertaking reveal" key={item.title}>
-                <span className="opening-step-number">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="h3">{item.title}</h3>
-                <p>{item.text}</p>
+          <div className="opening-documents-list">
+            {ACCOUNT_DOCUMENTS.map((item) => (
+              <article className="opening-document reveal" key={item.n}>
+                <span className="opening-document-number">{item.n}</span>
+                <div className="opening-document-copy">
+                  <h3 className="h3">{item.title}</h3>
+                  <p>Required account-opening document</p>
+                </div>
+                <button className="btn btn-gold" onClick={() => requestDocument(item.document)}>Request {item.document}</button>
               </article>
             ))}
           </div>
-          <p className="opening-legal-note">These are illustrative categories, not contractual terms. The applicable undertakings and final wording will be provided by our team during account opening.</p>
         </div>
       </section>
 
