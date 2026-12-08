@@ -3,9 +3,9 @@ import { Tag, Link } from '../components/ui.jsx';
 import PageHero from '../components/PageHero.jsx';
 
 const STEPS = [
-  { n: '01', title: 'Tell us about your business', text: 'Share your organisation type, location and the precious metals services you are interested in.' },
-  { n: '02', title: 'Complete due diligence', text: 'Our team will confirm the appropriate application and supporting documents for your profile.' },
-  { n: '03', title: 'Review & onboarding', text: 'Once the information is reviewed, we will discuss next steps and any requirements before working together.' }
+  { n: '01', title: 'Request your application pack', text: 'Tell us whether you are applying as a business or an individual and what services you need.' },
+  { n: '02', title: 'Complete the forms', text: 'Complete the current account opening form and supply chain questionnaire, then share supporting information through our approved channel.' },
+  { n: '03', title: 'Review & next steps', text: 'Our team will review your submission, follow up on any questions and confirm the outcome and next steps.' }
 ];
 
 const PROFILES = [
@@ -13,14 +13,22 @@ const PROFILES = [
     icon: I.users,
     title: 'Companies & institutions',
     text: 'For incorporated businesses, trading partners, suppliers and other organisations.',
-    details: ['Company and ownership information', 'Authorised representatives', 'Business activity and expected relationship']
+    details: ['Current business registration and company details', 'Ownership, beneficial owners and authorised representatives', 'Business activity and expected relationship']
   },
   {
     icon: I.user,
-    title: 'Individual applicants',
-    text: 'For individuals seeking to establish an eligible business relationship with our team.',
-    details: ['Applicant and contact information', 'Identity and residency information', 'Purpose and expected activity']
+    title: 'Individual applicants (where applicable)',
+    text: 'For eligible individual applicants, subject to the services and onboarding requirements.',
+    details: ['Applicant identity and contact information', 'Address and residency details', 'Purpose and expected activity']
   }
+];
+
+const SUPPORTING_RESOURCES = [
+  { title: 'Responsible sourcing policy', text: 'Our approach to responsible sourcing and supply-chain due diligence.' },
+  { title: 'LBMA Gold Guidance', text: 'Industry guidance relevant to responsible gold supply chains.' },
+  { title: 'Supply chain due diligence', text: 'Information about supplier checks and responsible mineral sourcing.' },
+  { title: 'AML & CFT policy', text: 'Our framework for financial crime prevention and customer due diligence.' },
+  { title: 'OECD due diligence guidance', text: 'Guidance for responsible mineral supply chains from conflict-affected and high-risk areas.' }
 ];
 
 const ACCOUNT_DOCUMENTS = [
@@ -94,6 +102,29 @@ export default function AccountOpening({ go, scrollToId }) {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section opening-section opening-resources" id="resources">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <Tag>Supporting resources</Tag>
+            <h2 className="h2">Policies &amp; guidance</h2>
+            <p className="lead">Ask our team for current approved policy documents and the guidance relevant to your application.</p>
+          </div>
+          <div className="opening-resource-grid">
+            {SUPPORTING_RESOURCES.map((resource) => (
+              <article className="opening-resource reveal" key={resource.title}>
+                <span className="icon-gold">{I.doc}</span>
+                <div className="opening-resource-copy">
+                  <h3 className="h3">{resource.title}</h3>
+                  <p>{resource.text}</p>
+                </div>
+                <button className="link-btn" onClick={() => requestDocument(resource.title)}>Request resource {I.arrow}</button>
+              </article>
+            ))}
+          </div>
+          <p className="opening-legal-note">Document availability and applicable requirements are confirmed by our team. The checklist and resources above are indicative only.</p>
         </div>
       </section>
 
