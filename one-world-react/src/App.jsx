@@ -8,7 +8,7 @@ import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Activities from './pages/Activities.jsx';
-import Products from './pages/Products.jsx';
+import Products, { ProductDetails } from './pages/Products.jsx';
 import Collections from './pages/Collections.jsx';
 import Accreditations from './pages/Accreditations.jsx';
 import Policies from './pages/Policies.jsx';
@@ -17,16 +17,23 @@ import AccountOpening from './pages/AccountOpening.jsx';
 
 const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, accreditations: Accreditations, policies: Policies, 'account-opening': AccountOpening, contact: Contact };
 
+function readRoute() {
+  const [requestedPage, requestedProductId] = window.location.hash.replace('#', '').split('/');
+  const page = PAGES.some((p) => p.id === requestedPage) ? requestedPage : 'home';
+  const productId = page === 'products' && PRODUCTS.some((p) => p.id === requestedProductId) ? requestedProductId : null;
+  return { page, productId };
+}
+
 function loadQuote() {
   try { const v = JSON.parse(window.localStorage.getItem('owgr-quote') || '[]'); return Array.isArray(v) ? v.filter((id) => PRODUCTS.some((p) => p.id === id)) : []; } catch (e) { return []; }
 }
 
 export default function App() {
-  const read = () => { const h = window.location.hash.replace('#', ''); return PAGES.some((p) => p.id === h) ? h : 'home'; };
-  const [page, setPage] = useState(read);
+  const [route, setRoute] = useState(readRoute);
+  const { page, productId } = route;
   const [preset, setPreset] = useState(null);
   const [quote, setQuote] = useState(loadQuote);
-  useEffect(() => { const f = () => { setPreset(null); setPage(read()); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const f = () => { setPreset(null); setRoute(readRoute()); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
   useEffect(() => { try { window.localStorage.setItem('owgr-quote', JSON.stringify(quote)); } catch (e) {} }, [quote]);
 
   const lenisRef = useRef(null);
@@ -46,7 +53,15 @@ export default function App() {
   const go = (id, opts) => {
     try { window.history.pushState(null, '', '#' + id); } catch (e) {}
     setPreset(opts || null);
-    setPage(id);
+    setRoute({ page: id, productId: null });
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  const openProduct = (product) => {
+    const id = product.id;
+    window.history.pushState(null, '', '#products/' + encodeURIComponent(id));
+    setPreset(null);
+    setRoute({ page: 'products', productId: id });
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -62,12 +77,13 @@ export default function App() {
   useEffect(() => { if (lenisRef.current) requestAnimationFrame(() => lenisRef.current && lenisRef.current.resize()); }, [page]);
   useReveal();
 
-  const View = VIEWS[page] || Home;
+  const View = productId ? ProductDetails : VIEWS[page] || Home;
+  const selectedProduct = productId ? PRODUCTS.find((p) => p.id === productId) : null;
   return (
     <>
       <Navbar page={page} go={go} />
-      <main key={page + JSON.stringify(preset)}>
-        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} />
+      <main key={page + JSON.stringify(preset) + productId}>
+        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} onViewProduct={openProduct} onBack={() => go('products')} />
       </main>
       {quote.length > 0 && page !== 'contact' && (
         <div className="quote-bar" role="status">

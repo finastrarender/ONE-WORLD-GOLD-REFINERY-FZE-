@@ -11,47 +11,51 @@ const uniq = (key) => {
   return [ALL, ...Array.from(new Set(rows.map((p) => p[key])))];
 };
 
-export function ProductModal({ product, onClose, quote, toggleQuote, go }) {
-  useEffect(() => {
-    const k = (e) => { if (e.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
-  }, [onClose]);
-  if (!product) return null;
+export function ProductDetails({ product, onBack, go, quote, toggleQuote }) {
+  if (!product) {
+    return <section className="section product-detail"><div className="wrap"><p>Product not found.</p><button className="link-btn" onClick={onBack}>Back to products</button></div></section>;
+  }
   const inQuote = quote.includes(product.id);
   const cat = CATEGORIES.find((c) => c.id === product.category);
   const rows = [['Metal', product.metal], ['Product', product.type], ['Category', cat ? cat.name : ''], ['Weight', product.weight], ['Fineness', product.fineness], ['Identification', product.identification], ['Packaging', product.packaging], ['Availability', product.availability]];
   return (
-    <div className="modal-wrap" role="dialog" aria-modal="true" aria-labelledby="pm-title" onClick={onClose} data-lenis-prevent>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-x" aria-label="Close" onClick={onClose}>{I.plus}</button>
-        <div className="modal-grid">
-          <ProductVisual type={product.type} metal={product.metal} label={product.weight} img={product.img} alt={product.name} size="lg" />
-          <div>
-            <span className="tag"><i></i>Product enquiry</span>
+    <section className="section product-detail">
+      <div className="wrap">
+        <button className="link-btn product-back" onClick={onBack}>Back to products</button>
+        <div className="product-detail-grid">
+          <div className="product-detail-media">
+            <ProductVisual type={product.type} metal={product.metal} label={product.weight} img={product.img} alt={product.name} size="lg" />
+          </div>
+          <div className="product-detail-info">
+            <span className="tag"><i></i>Product details</span>
             <p className="ref">{product.ref}</p>
-            <h2 id="pm-title" className="h2" style={{ fontSize: 34 }}>{product.name}</h2>
-            <p className="muted" style={{ margin: '10px 0 18px', fontSize: 14.5 }}>{product.desc}</p>
-            <table className="spec">
+            <h1 className="h1">{product.name}</h1>
+            <p className="muted product-description">{product.desc}</p>
+            <div className="pill-row">
+              <span className="pill">{product.metal}</span>
+              <span className="pill">{product.type}</span>
+              <span className="pill">{product.fineness}</span>
+            </div>
+            <table className="spec product-detail-spec">
               <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
             </table>
-            <p className="note">Product photos are illustrative. Final appearance, specifications and availability are confirmed on quotation.</p>
-            <div className="hero-actions" style={{ justifyContent: 'flex-start', marginTop: 20 }}>
-              <button className="btn btn-gold" onClick={() => { if (!inQuote) toggleQuote(product.id); onClose(); go('contact', { interest: 'Product Quotation' }); }}>{I.spark}Request Quotation</button>
-              <button className="btn btn-ghost" onClick={() => toggleQuote(product.id)}>{inQuote ? 'Remove from quote' : '+ Add to quote list'}</button>
+            <p className="note">Product photos and specifications are illustrative. Final availability and specifications are confirmed on quotation.</p>
+            <div className="product-detail-actions">
+              <button className="btn btn-gold" onClick={() => { if (!inQuote) toggleQuote(product.id); go('contact', { interest: 'Product Quotation' }); }}>{I.spark}Request a Quotation</button>
+              <button className="btn btn-ghost" onClick={() => toggleQuote(product.id)}>{inQuote ? 'Remove from quote list' : '+ Add to quote list'}</button>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
-export function ProductCard({ p, quote, toggleQuote, open }) {
+export function ProductCard({ p, quote, toggleQuote, onView }) {
   const inQuote = quote.includes(p.id);
   return (
     <article className="pcard">
-      <button className="pcard-visual" onClick={() => open(p)} aria-label={'View details: ' + p.name}>
+      <button className="pcard-visual" onClick={() => onView(p)} aria-label={'View details: ' + p.name}>
         <ProductVisual type={p.type} metal={p.metal} label={p.weight} img={p.img} alt={p.name} />
       </button>
       <div className="pcard-body">
@@ -61,7 +65,7 @@ export function ProductCard({ p, quote, toggleQuote, open }) {
           <span className="pill">{p.metal}</span><span className="pill">{p.type}</span><span className="pill">{p.fineness}</span>
         </div>
         <div className="pcard-actions">
-          <button className="link-btn" onClick={() => open(p)}>View details {I.arrow}</button>
+          <button className="link-btn" onClick={() => onView(p)}>View details {I.arrow}</button>
           <button className={'qbtn' + (inQuote ? ' on' : '')} aria-pressed={inQuote} onClick={() => toggleQuote(p.id)}>{inQuote ? <>{I.check} In quote</> : '+ Quote'}</button>
         </div>
       </div>
@@ -69,10 +73,9 @@ export function ProductCard({ p, quote, toggleQuote, open }) {
   );
 }
 
-export default function Products({ go, quote, toggleQuote, preset, scrollToId }) {
+export default function Products({ go, quote, toggleQuote, preset, scrollToId, onViewProduct }) {
   const blank = { category: ALL, metal: ALL, type: ALL, weight: ALL, fineness: ALL };
   const [f, setF] = useState(() => ({ ...blank, ...(preset && preset.category ? { category: preset.category } : {}), ...(preset && preset.type ? { type: preset.type } : {}) }));
-  const [openP, setOpenP] = useState(null);
   const first = useRef(true);
   useEffect(() => {
     if (first.current && preset && (preset.category || preset.type)) setTimeout(() => scrollToId('catalogue'), 60);
@@ -140,7 +143,7 @@ export default function Products({ go, quote, toggleQuote, preset, scrollToId })
 
           <p className="count" aria-live="polite">{list.length} {list.length === 1 ? 'product' : 'products'}</p>
           {list.length ? (
-            <div className="pgrid">{list.map((p) => <ProductCard key={p.id} p={p} quote={quote} toggleQuote={toggleQuote} open={setOpenP} />)}</div>
+            <div className="pgrid">{list.map((p) => <ProductCard key={p.id} p={p} quote={quote} toggleQuote={toggleQuote} onView={onViewProduct} />)}</div>
           ) : (
             <div className="empty"><p>No products match these filters.</p><button className="btn btn-ghost" onClick={() => setF(blank)}>Clear filters</button></div>
           )}
@@ -176,8 +179,6 @@ export default function Products({ go, quote, toggleQuote, preset, scrollToId })
           </div>
         </div>
       </section>
-
-      {openP && <ProductModal product={openP} onClose={() => setOpenP(null)} quote={quote} toggleQuote={toggleQuote} go={go} />}
     </>
   );
 }
