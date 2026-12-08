@@ -46,6 +46,7 @@ export default function Footer({ page, go }) {
           <div className="foot-col">
             <h4>Contact</h4>
             <span>info@oneworldgoldrefinary.com</span>
+            <a href="tel:+97143557666">+971 4 355 7666</a>
             <span>UAE</span>
             <span>United Arab Emirates</span>
           </div>

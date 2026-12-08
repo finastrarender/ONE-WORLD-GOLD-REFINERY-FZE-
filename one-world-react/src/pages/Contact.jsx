@@ -21,7 +21,7 @@ export default function Contact({ preset, quote = [], toggleQuote, setQuote, go 
         <div className="wrap">
           <div className="info3">
             <div className="info reveal"><span className="icon-gold">{I.mail}</span><div><small>Email us</small><b>info@oneworldgoldrefinary.com</b></div></div>
-            <div className="info reveal"><span className="icon-gold">{I.phone}</span><div><small>Call us</small><b>[Insert official contact number]</b></div></div>
+            <div className="info reveal"><span className="icon-gold">{I.phone}</span><div><small>Call us</small><b><a href="tel:+97143557666">+971 4 355 7666</a></b></div></div>
             <div className="info reveal"><span className="icon-gold">{I.pin}</span><div><small>Visit us</small><b>UAE</b><small style={{ marginTop: 2 }}>United Arab Emirates</small></div></div>
           </div>
           <div className="contact-grid">
