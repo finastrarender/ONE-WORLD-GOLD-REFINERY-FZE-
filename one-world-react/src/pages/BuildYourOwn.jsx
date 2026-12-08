@@ -74,7 +74,6 @@ function ShapeCard({ shape, onView }) {
     <article className="byo-product-card">
       <button className="byo-shape-choice" onClick={() => onView(shape.id)} aria-label={'Choose ' + shape.label}>
         <span className="byo-product-art">
-          <span className="byo-art-label">DESIGN CONCEPT</span>
           <ShapePreview shape={shape} />
           <span className="byo-art-caption">Illustrative shape only</span>
         </span>
@@ -124,7 +123,6 @@ function ShapeDetails({ shape, go, onViewShape }) {
           <button className="link-btn byo-back" onClick={() => go('build-your-own')}>← All custom designs</button>
           <div className="byo-detail-grid">
             <div className="byo-detail-visual">
-              <span className="byo-art-label">DESIGN CONCEPT</span>
               <ShapePreview shape={shape} metal={metal} />
               <span className="byo-art-caption">Illustrative shape only · not a product photograph</span>
             </div>

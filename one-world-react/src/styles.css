@@ -308,13 +308,14 @@ img{max-width:100%;display:block}
 .byo-product-card:hover{transform:translateY(-3px);border-color:rgba(245,197,24,.35)}
 .byo-shape-choice{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .byo-shape-choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:18px}
-.byo-product-art{position:relative;display:flex;width:100%;height:260px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0;border:0;border-bottom:1px solid var(--line);background:#11100d;cursor:pointer;overflow:hidden}
+.byo-product-art{position:relative;display:flex;width:100%;height:260px;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:0 0 14px;border:0;border-bottom:1px solid var(--line);background:#11100d;cursor:pointer;overflow:hidden}
 .byo-art-label,.byo-art-caption{color:#938d80;font-size:9px;letter-spacing:.13em}
 .byo-art-label{position:absolute;top:16px;left:18px}
 .byo-art-caption{font-size:10px;letter-spacing:.03em}
 .byo-shape-preview{width:150px;height:108px;overflow:visible;color:#e2b735;fill:currentColor;stroke:rgba(255,241,185,.72);stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 8px 10px rgba(0,0,0,.32))}
-.byo-shape-image{display:block;width:100%;height:100%;object-fit:cover;filter:none}
+.byo-shape-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:none}
 .byo-shape-image.contain{object-fit:cover}
+.byo-art-caption{position:relative;z-index:1;padding:5px 9px;border-radius:4px;background:rgba(12,11,9,.72)}
 .byo-shape-preview.silver{color:#c4cbd3;stroke:rgba(255,255,255,.72)}
 .byo-shape-preview .byo-shape-cutout{fill:#11100d;stroke:rgba(255,244,197,.6)}
 .byo-product-copy{display:flex;flex-direction:column;padding:20px 22px 22px}
@@ -391,7 +392,7 @@ img{max-width:100%;display:block}
   .grid3,.fields,.fcols,.opening-steps,.opening-profiles{grid-template-columns:1fr}
   .byo-detail-section{padding-top:112px}
   .byo-detail-visual{min-height:290px}
-  .byo-product-art{height:220px;padding:0}
+  .byo-product-art{height:220px;padding:0 0 14px}
   .byo-product-copy{padding:16px}
   .byo-product-copy p{min-height:0;font-size:12px}
   .byo-shape-preview{width:116px;height:84px}
