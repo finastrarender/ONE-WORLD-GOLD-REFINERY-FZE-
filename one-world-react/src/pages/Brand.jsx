@@ -8,10 +8,21 @@ const VALUES = [
   { n: '03', title: 'Partnership', text: 'Long-term commercial relationships built on reliability and mutual respect.' }
 ];
 
-const EXPRESSIONS = [
-  { n: '01', title: 'A considered palette', text: 'Deep, quiet backgrounds give space to content. Gold is used with restraint to signal value and guide attention.', visual: 'brand-palette' },
-  { n: '02', title: 'Clarity in every detail', text: 'Readable typography, direct language and clear product specifications make important information easy to find.', visual: 'brand-type' },
-  { n: '03', title: 'Product-led imagery', text: 'A composed, material-first visual style keeps the focus on precious metals, skilled process and the details that matter.', visual: 'brand-imagery' }
+const IDENTITY_GUIDANCE = [
+  { n: '01', title: 'Logo use', text: 'Use the approved One World logo artwork without redrawing or distorting it. Preserve clear space, legibility and contrast.', visual: 'brand-logo' },
+  { n: '02', title: 'Colour palette', text: 'Charcoal provides a calm base; gold is an accent, balanced with warm ivory and muted neutrals for readable layouts.', visual: 'brand-palette' },
+  { n: '03', title: 'Typography & voice', text: 'Use clear, readable type and direct, measured language. Keep product, process and compliance information factual.', visual: 'brand-type' },
+  { n: '04', title: 'Pattern & heritage', text: 'Use subtle abstract geometry as a secondary detail. Cultural motifs should be authentic, approved and never borrowed from another refinery’s identity.', visual: 'brand-pattern' }
+];
+
+const APPLICATIONS = [
+  { n: '01', title: 'Gold bars & products', text: 'Show accurate product details such as weight, metal and purity only when verified. Use real imagery that does not imply an unapproved One World product.' },
+  { n: '02', title: 'Packaging', text: 'Keep packaging refined and practical, with clear brand identification and legible product information.' },
+  { n: '03', title: 'Assay certificates', text: 'Give identifiers, weights, assay information and verification details a clear hierarchy. Use certification marks only when authorized.' },
+  { n: '04', title: 'Digital experience', text: 'Keep navigation, product specifications and calls to action consistent, accessible and easy to scan across screen sizes.' },
+  { n: '05', title: 'Stationery', text: 'Apply the same logo, typography, colour and contact-detail standards to business documents and correspondence.' },
+  { n: '06', title: 'Campaign imagery', text: 'Choose honest, relevant imagery with clear context. Do not present illustrative or third-party photos as One World facilities or products.' },
+  { n: '07', title: 'Implementation', text: 'Use approved master files, check colour contrast and legibility, and review layouts in digital and print formats before release.' }
 ];
 
 export default function Brand({ go }) {
@@ -20,8 +31,8 @@ export default function Brand({ go }) {
       <PageHero
         page="brand"
         tag="Our brand"
-        title="Precious metals, guided by purpose"
-        text="Our identity reflects the way we work: with integrity, technical discipline and care for lasting business relationships."
+        title="One identity, expressed with clarity"
+        text="An overview of the principles and visual standards behind One World Gold Refinery FZE."
       />
 
       <section className="section brand-story">
@@ -32,10 +43,13 @@ export default function Brand({ go }) {
             <p className="lead">One World Gold Refinery FZE brings precious metals trading and gold refining together under one standard of conduct.</p>
             <p>From the first conversation to the final documentation, we aim to make each stage clear, considered and accountable.</p>
           </div>
-          <div className="brand-story-visual reveal" aria-hidden="true">
-            <span className="brand-story-orbit" aria-hidden="true">Au</span>
-            <span className="brand-story-caption">ONE WORLD<br />GOLD REFINERY FZE</span>
-          </div>
+          <figure className="brand-photo-figure reveal">
+            <img src="images/brand-gold-ingots.jpg" alt="Photograph of three gold ingots arranged on a light background" />
+            <figcaption>
+              <span>Illustrative reference only — not a One World product image.</span>
+              <a href="https://commons.wikimedia.org/wiki/File:Gold_Ingots_on_white_background.jpg" target="_blank" rel="noopener noreferrer">Photo by Szaaman · Public domain</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -61,18 +75,37 @@ export default function Brand({ go }) {
       <section className="section brand-expression">
         <div className="wrap">
           <div className="section-head reveal">
-            <Tag>Our visual language</Tag>
-            <h2 className="h2">Quiet confidence, clear information</h2>
-            <p className="lead">A refined visual system lets the material and the message speak for themselves.</p>
+            <Tag>Identity standards</Tag>
+            <h2 className="h2">A consistent visual foundation</h2>
+            <p className="lead">Logo, colour, type and supporting patterns work together to make the brand recognizable and clear.</p>
           </div>
           <div className="brand-expression-grid">
-            {EXPRESSIONS.map((item) => (
+            {IDENTITY_GUIDANCE.map((item) => (
               <article className="brand-expression-card reveal" key={item.n}>
                 <div className={`brand-expression-visual ${item.visual}`} aria-hidden="true">
-                  {item.visual === 'brand-palette' && <><i></i><i></i><i></i></>}
+                  {item.visual === 'brand-logo' && <img src="images/one-world-logo-light.svg" alt="" />}
+                  {item.visual === 'brand-palette' && <><i></i><i></i><i></i><i></i></>}
                   {item.visual === 'brand-type' && <><b>Aa</b><span>Clear at every size</span></>}
-                  {item.visual === 'brand-imagery' && <span>{I.bars}</span>}
                 </div>
+                <span className="brand-number">{item.n}</span>
+                <h3 className="h3">{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section brand-applications">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <Tag>Brand in practice</Tag>
+            <h2 className="h2">From bullion to every touchpoint</h2>
+            <p className="lead">The same care applies to products, documents, digital experiences and campaign materials.</p>
+          </div>
+          <div className="brand-application-grid">
+            {APPLICATIONS.map((item) => (
+              <article className="brand-application-card reveal" key={item.n}>
                 <span className="brand-number">{item.n}</span>
                 <h3 className="h3">{item.title}</h3>
                 <p>{item.text}</p>
