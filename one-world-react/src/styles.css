@@ -344,7 +344,9 @@ img{max-width:100%;display:block}
 .appform-section>h2{margin:0 0 22px;padding:12px 16px;border-radius:8px;background:#5f5858;color:#fff;font-size:18px;letter-spacing:.02em}
 .appform-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .appform-field{display:flex;flex-direction:column;gap:8px;color:#e8e4dc;font-size:14px}
-.appform-field input,.appform-field textarea{width:100%;min-height:46px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:#f1f3fa;color:#151515;font:inherit}
+.appform-field input,.appform-field textarea{width:100%;min-height:46px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#171613;color:#f5f3ee;font:inherit;transition:border-color .2s,box-shadow .2s}
+.appform-field input:focus,.appform-field textarea:focus{outline:none;border-color:rgba(245,197,24,.7);box-shadow:0 0 0 3px rgba(245,197,24,.1)}
+.appform-field input::placeholder,.appform-field textarea::placeholder{color:#817b70}
 .appform-field textarea{min-height:100px;resize:vertical}
 .appform-choice{min-width:0;margin:0;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#e8e4dc}
 .appform-choice legend{padding:0 5px;font-size:14px;line-height:1.5}
