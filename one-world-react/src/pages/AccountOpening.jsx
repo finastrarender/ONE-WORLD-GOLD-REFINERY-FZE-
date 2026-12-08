@@ -43,7 +43,7 @@ const ACCOUNT_CHECKLIST = [
 
 const ACCOUNT_DOCUMENTS = [
   { id: 'account-opening', title: 'Account Opening Form' },
-  { id: 'supply-chain', title: 'Supply Chain Questionnaire' },
+  { id: 'supply-chain', title: 'Supply Chain Questionnaire', file: 'documents/one-world-supply-chain-questionnaire.pdf' },
   { id: 'aml-cft', title: 'AML-CFT Questionnaire' }
 ];
 
@@ -170,7 +170,9 @@ export default function AccountOpening({ go, scrollToId }) {
                   <h3 className="h3">{item.title}</h3>
                   <p>PDF document · Opens in a new tab</p>
                 </div>
-                <button className="btn btn-gold" onClick={() => go('forms', { formId: item.id })} aria-label={`Open ${item.title} form`}>Open {item.title} {I.arrow}</button>
+                {item.file
+                  ? <a className="btn btn-gold" href={item.file} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.title} PDF`}>Open {item.title} {I.arrow}</a>
+                  : <button className="btn btn-gold" onClick={() => go('forms', { formId: item.id })} aria-label={`Open ${item.title} form`}>Open {item.title} {I.arrow}</button>}
               </article>
             ))}
           </div>
