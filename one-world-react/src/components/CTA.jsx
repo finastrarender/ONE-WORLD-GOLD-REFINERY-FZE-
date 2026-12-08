@@ -13,7 +13,6 @@ export default function CTA({ go }) {
           <Link to="contact" go={go} className="btn btn-gold">{I.spark}Send Enquiry</Link>
           <Link to="activities" go={go} className="btn btn-ghost">Our Activities {I.arrow}</Link>
         </div>
-        <div className="coin" aria-hidden="true"><div>Au</div></div>
       </div>
     </section>
   );

@@ -167,7 +167,8 @@
 .cert dl{margin:18px 0 0;display:flex;flex-direction:column;gap:8px}
 .cert dl div{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .cert dt{color:#8f897c}.cert dd{margin:0;text-align:right}
-.comp-cta{background:radial-gradient(ellipse 80% 80% at 100% 100%,rgba(245,197,24,.2),rgba(0,0,0,0) 70%),var(--card);border-color:rgba(245,197,24,.3)}
+.comp-cta{min-height:340px!important;display:flex;flex-direction:column;background:radial-gradient(ellipse 80% 80% at 100% 100%,rgba(245,197,24,.2),rgba(0,0,0,0) 70%),var(--card);border-color:rgba(245,197,24,.3)}
+.comp-cta>.btn{margin-top:auto!important;align-self:flex-start}
 .members{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:40px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
 .member-list{display:flex;flex-direction:column;gap:10px}
 .member{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:#080806;border:1px solid var(--line)}

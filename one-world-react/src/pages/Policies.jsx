@@ -70,7 +70,6 @@ export default function Policies({ go, scrollToId }) {
             <Link to="contact" go={go} className="btn btn-gold">{I.spark}Contact Our Team</Link>
             <Link to="accreditations" go={go} className="btn btn-ghost">Accreditations & Standards {I.arrow}</Link>
           </div>
-          <div className="coin" aria-hidden="true"><div>Au</div></div>
         </div>
       </section>
     </>
