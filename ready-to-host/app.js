@@ -569,13 +569,20 @@ function Contact({ preset }) {
 }
 function AccountOpening({ go }) {
     const steps = [
-        ['01', 'Tell us about your business', 'Share your organisation type, location and the precious metals services you are interested in.'],
-        ['02', 'Complete due diligence', 'Our team will confirm the appropriate application and supporting documents for your profile.'],
-        ['03', 'Review & onboarding', 'Once the information is reviewed, we will discuss next steps before working together.']
+        ['01', 'Request your application pack', 'Tell us whether you are applying as a business or an individual and what services you need.'],
+        ['02', 'Complete the forms', 'Complete the current account opening form and supply chain questionnaire, then share supporting information through our approved channel.'],
+        ['03', 'Review & next steps', 'Our team will review your submission, follow up on any questions and confirm the outcome and next steps.']
     ];
     const profiles = [
-        ['Companies & institutions', 'For incorporated businesses, trading partners, suppliers and other organisations.', ['Company and ownership information', 'Authorised representatives', 'Business activity and expected relationship']],
-        ['Individual applicants', 'For individuals seeking to establish an eligible business relationship with our team.', ['Applicant and contact information', 'Identity and residency information', 'Purpose and expected activity']]
+        ['Companies & institutions', 'For incorporated businesses, trading partners, suppliers and other organisations.', ['Current business registration and company details', 'Ownership, beneficial owners and authorised representatives', 'Business activity and expected relationship']],
+        ['Individual applicants (where applicable)', 'For eligible individual applicants, subject to the services and onboarding requirements.', ['Applicant identity and contact information', 'Address and residency details', 'Purpose and expected activity']]
+    ];
+    const supportingResources = [
+        ['Responsible sourcing policy', 'Our approach to responsible sourcing and supply-chain due diligence.'],
+        ['LBMA Gold Guidance', 'Industry guidance relevant to responsible gold supply chains.'],
+        ['Supply chain due diligence', 'Information about supplier checks and responsible mineral sourcing.'],
+        ['AML & CFT policy', 'Our framework for financial crime prevention and customer due diligence.'],
+        ['OECD due diligence guidance', 'Guidance for responsible mineral supply chains from conflict-affected and high-risk areas.']
     ];
     const accountDocuments = [
         ['08', 'Duly completed account opening form', 'Account Opening Form'],
@@ -606,6 +613,12 @@ function AccountOpening({ go }) {
             React.createElement("h3", { className: "h3" }, title),
             React.createElement("p", null, "Required account-opening document")),
         React.createElement("button", { className: "btn btn-gold", onClick: () => requestDocument(document) }, "Request ", document)));
+    const resourceCards = supportingResources.map(([title, text]) => React.createElement("article", { className: "opening-resource reveal", key: title },
+        React.createElement("span", { className: "icon-gold" }, I.doc),
+        React.createElement("div", { className: "opening-resource-copy" },
+            React.createElement("h3", { className: "h3" }, title),
+            React.createElement("p", null, text)),
+        React.createElement("button", { className: "link-btn", onClick: () => requestDocument(title) }, "Request resource ", I.arrow)));
     return React.createElement(React.Fragment, null,
         React.createElement(PageHero, { page: "account-opening", tag: "Client onboarding", title: "A clear first step towards working together", text: "Start an account-opening enquiry with One World Gold Refinery. Our team will guide you through the information and checks relevant to your business relationship." }),
         React.createElement("section", { className: "section opening-section" },
@@ -627,6 +640,14 @@ function AccountOpening({ go }) {
                             React.createElement("b", null, "Handled with care"),
                             React.createElement("p", null, "Please share sensitive identity or company documents only through the secure channel confirmed by our team.")))),
                 React.createElement("div", { className: "opening-profiles" }, profileCards))),
+        React.createElement("section", { className: "section opening-section opening-resources", id: "resources" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "section-head reveal" },
+                    React.createElement(Tag, null, "Supporting resources"),
+                    React.createElement("h2", { className: "h2" }, "Policies & guidance"),
+                    React.createElement("p", { className: "lead" }, "Ask our team for current approved policy documents and the guidance relevant to your application.")),
+                React.createElement("div", { className: "opening-resource-grid" }, resourceCards),
+                React.createElement("p", { className: "opening-legal-note" }, "Document availability and applicable requirements are confirmed by our team. The checklist and resources above are indicative only."))),
         React.createElement("section", { className: "section opening-section opening-documents", id: "undertakings" },
             React.createElement("div", { className: "wrap" },
                 React.createElement("div", { className: "section-head reveal" },
