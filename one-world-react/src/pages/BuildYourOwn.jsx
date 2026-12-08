@@ -75,7 +75,6 @@ function ShapeCard({ shape, onView }) {
       <button className="byo-shape-choice" onClick={() => onView(shape.id)} aria-label={'Choose ' + shape.label}>
         <span className="byo-product-art">
           <ShapePreview shape={shape} />
-          <span className="byo-art-caption">Illustrative shape only</span>
         </span>
         <span className="byo-product-copy">
           <span className="byo-product-type">Custom bullion design</span>
