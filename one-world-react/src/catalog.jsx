@@ -24,21 +24,31 @@ export const CATEGORIES = [
     points: ['Custom-weight bars', 'Private-label bullion', 'Special editions and coins'] }
 ];
 
-const minted = (w, g, i) => ({
+const minted = (w, g, i, img = '') => ({
   id: 'gmb-' + i, ref: 'OWR-G-MB-' + String(i).padStart(3, '0'), name: 'Minted Gold Bar · ' + w, category: 'investment', collection: 'minted',
   metal: 'Gold', type: 'Minted bar', weight: w, grams: g, fineness: '999.9', availability: 'Enquire',
   desc: 'A precision-finished minted gold bar for investment and bullion trading, presented in protective packaging.',
-  identification: 'Serial number, where applicable', packaging: 'Protective card / sealed packaging'
+  identification: 'Serial number, where applicable', packaging: 'Protective card / sealed packaging', img
+});
+
+const specialMinted = (id, ref, name, weight, grams, img, design) => ({
+  id, ref, name, category: 'custom', collection: 'special', metal: 'Gold', type: 'Minted bar', weight, grams,
+  fineness: 'By specification', availability: 'Enquire',
+  desc: `A ${design} special-edition gold bar concept shown in protective presentation packaging.`,
+  identification: 'Subject to final product', packaging: 'Protective card concept; subject to approval', img
 });
 
 export const PRODUCTS = [
-  minted('1 g', 1, 1), minted('2.5 g', 2.5, 2), minted('5 g', 5, 3), minted('10 g', 10, 4),
+  minted('1 g', 1, 1, 'images/products/minted-gold-1g.jpg'),
+  minted('2.5 g', 2.5, 2, 'images/products/minted-gold-2-5g.jpg'),
+  minted('5 g', 5, 3, 'images/products/minted-gold-5g.jpg'),
+  minted('10 g', 10, 4, 'images/products/minted-gold-10g.jpg'),
   minted('20 g', 20, 5), minted('50 g', 50, 6), minted('100 g', 100, 7),
   { id: 'gcb-250', ref: 'OWR-G-CB-001', name: 'Cast Gold Bar · 250 g', category: 'cast', collection: 'cast', metal: 'Gold', type: 'Cast bar', weight: '250 g', grams: 250, fineness: '995 / 999.9', availability: 'Enquire',
     desc: 'A traditional cast bullion bar for professional dealers and investment requirements.', identification: 'Serial number, where applicable', packaging: 'Subject to availability' },
   { id: 'gcb-500', ref: 'OWR-G-CB-002', name: 'Cast Gold Bar · 500 g', category: 'cast', collection: 'cast', metal: 'Gold', type: 'Cast bar', weight: '500 g', grams: 500, fineness: '995 / 999.9', availability: 'Enquire',
     desc: 'A traditional cast bullion bar for professional dealers and investment requirements.', identification: 'Serial number, where applicable', packaging: 'Subject to availability' },
-  { id: 'gcb-1kg', ref: 'OWR-G-CB-003', name: 'Cast Gold Bar · 1 kg', category: 'cast', collection: 'cast', metal: 'Gold', type: 'Cast bar', weight: '1 kg', grams: 1000, fineness: '995 / 999.9', availability: 'Enquire',
+  { id: 'gcb-1kg', ref: 'OWR-G-CB-003', name: 'Cast Gold Bar · 1 kg', category: 'cast', collection: 'cast', metal: 'Gold', type: 'Cast bar', weight: '1 kg', grams: 1000, fineness: '995 / 999.9', availability: 'Enquire', img: 'images/products/cast-gold-1kg.jpg',
     desc: 'A professionally presented cast bullion bar for precious metals trading and eligible investment applications.', identification: 'Serial number, where applicable', packaging: 'Subject to availability' },
   { id: 'gcb-lf', ref: 'OWR-G-CB-004', name: 'Large-Format Cast Bar', category: 'cast', collection: 'cast', metal: 'Gold', type: 'Cast bar', weight: 'Custom', grams: 5000, fineness: 'By specification', availability: 'Enquire',
     desc: 'Large-format and custom-weight cast bullion for institutional buyers.', identification: 'Subject to product', packaging: 'Subject to availability' },
@@ -59,17 +69,23 @@ export const PRODUCTS = [
   { id: 'cse', ref: 'OWR-C-SE-001', name: 'Special Edition Gold Bar', category: 'custom', collection: 'special', metal: 'Gold', type: 'Minted bar', weight: 'Limited edition', grams: 3002, fineness: '999.9', availability: 'Enquire',
     desc: 'Limited-edition gold featuring distinctive artistic and cultural designs.', identification: 'Edition number, where applicable', packaging: 'Presentation case' },
   { id: 'ccoin', ref: 'OWR-C-CN-001', name: 'Commemorative Gold Coin', category: 'custom', collection: 'special', metal: 'Gold', type: 'Coin', weight: 'Custom', grams: 3003, fineness: 'By specification', availability: 'Enquire',
-    desc: 'Specially designed commemorative gold coins, produced to order where supported.', identification: 'Subject to product', packaging: 'Presentation case' }
+    desc: 'Specially designed commemorative gold coins, produced to order where supported.', identification: 'Subject to product', packaging: 'Presentation case' },
+  specialMinted('gmb-heart-10', 'OWR-C-SE-002', 'Heart-Design Gold Bar · 10 g', '10 g', 10, 'images/products/minted-heart-10g.jpg', 'heart-design'),
+  specialMinted('gmb-spade-20', 'OWR-C-SE-003', 'Spade-Design Gold Bar · 20 g', '20 g', 20, 'images/products/minted-spade-20g.jpg', 'spade-design'),
+  specialMinted('gmb-clover-100', 'OWR-C-SE-004', 'Clover-Design Gold Bar · 100 g', '100 g', 100, 'images/products/minted-clover-100g.jpg', 'clover-design'),
+  specialMinted('gmb-car-10', 'OWR-C-SE-005', 'Car-Design Gold Bar · 10 g', '10 g', 10, 'images/products/minted-car-10g.jpg', 'car-design'),
+  specialMinted('gmb-landmark-20', 'OWR-C-SE-006', 'Landmark-Design Gold Bar · 20 g', '20 g', 20, 'images/products/minted-landmark-20g.jpg', 'landmark-design'),
+  specialMinted('gmb-star-5', 'OWR-C-SE-007', 'Star-Design Gold Bar · 5 g', '5 g', 5, 'images/products/minted-star-5g.jpg', 'star-design')
 ];
 
 export const COLLECTIONS = [
-  { id: 'minted', no: '01', name: 'Minted Gold Bars', type: 'Minted bar', metal: 'Gold', img: 'images/home-showcase.jpg',
+  { id: 'minted', no: '01', name: 'Minted Gold Bars', type: 'Minted bar', metal: 'Gold', img: 'images/products/minted-gold-1g.jpg',
     desc: 'Precision-finished gold bars with elegant presentation, purity specifications and weight classifications.',
     details: 'Weight · Purity · Finish · Serial number (where applicable)' },
-  { id: 'cast', no: '02', name: 'Cast Gold Bars', type: 'Cast bar', metal: 'Gold', img: 'images/cta-card.jpg',
+  { id: 'cast', no: '02', name: 'Cast Gold Bars', type: 'Cast bar', metal: 'Gold', img: 'images/products/cast-gold-1kg.jpg',
     desc: 'Refined gold in traditional cast formats, designed for professional bullion markets and investment requirements.',
     details: 'Weight · Fineness · Serial number (where applicable)' },
-  { id: 'special', no: '03', name: 'Special Edition Gold', type: 'Coin', metal: 'Gold', img: null,
+  { id: 'special', no: '03', name: 'Special Edition Gold', type: 'Coin', metal: 'Gold', img: 'images/products/minted-heart-10g.jpg',
     desc: 'Limited-edition and specially designed gold products featuring distinctive artistic and cultural concepts.',
     details: 'Design · Edition · Presentation' },
   { id: 'metals', no: '04', name: 'Precious Metals Collection', type: 'Granules', metal: 'Silver', img: 'images/activity-trading.jpg',

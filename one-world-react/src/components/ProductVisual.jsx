@@ -1,8 +1,21 @@
-/* Drawn product visuals (CSS only) — used until real product photography is supplied.
-   To use a photo instead, give a product an `img` path in catalog.jsx. */
+/* Use supplied images first, then the site bullion photos for bar products. */
 export default function ProductVisual({ type, metal = 'Gold', label = '', img, alt = '', size = 'md' }) {
   const silver = metal === 'Silver';
-  if (img) return <div className={'pv pv-' + size}><img className="pv-img" src={img} alt={alt} loading="lazy" /></div>;
+  const photo = img || (
+    type === 'Minted bar' || (type === 'Cast bar' && !silver)
+      ? 'images/home-showcase.jpg'
+      : type === 'Cast bar' && silver
+        ? 'images/activity-trading.jpg'
+        : ''
+  );
+  if (photo) {
+    const photoAlt = img
+      ? alt || 'Precious metals product'
+      : silver
+        ? 'Illustrative photo of silver and gold bullion bars'
+        : 'Illustrative photo of gold bullion bars';
+    return <div className={'pv pv-' + size + ' pv-photo'}><img className="pv-img" src={photo} alt={photoAlt} loading="lazy" /></div>;
+  }
   const tone = silver ? ' pv-silver' : '';
   let shape;
   if (type === 'Minted bar') {

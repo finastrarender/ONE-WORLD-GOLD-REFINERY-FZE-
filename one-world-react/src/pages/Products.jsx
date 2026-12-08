@@ -35,7 +35,7 @@ export function ProductModal({ product, onClose, quote, toggleQuote, go }) {
             <table className="spec">
               <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
             </table>
-            <p className="note">Indicative specifications. Final availability and specifications are confirmed on quotation.</p>
+            <p className="note">Product photos are illustrative. Final appearance, specifications and availability are confirmed on quotation.</p>
             <div className="hero-actions" style={{ justifyContent: 'flex-start', marginTop: 20 }}>
               <button className="btn btn-gold" onClick={() => { if (!inQuote) toggleQuote(product.id); onClose(); go('contact', { interest: 'Product Quotation' }); }}>{I.spark}Request Quotation</button>
               <button className="btn btn-ghost" onClick={() => toggleQuote(product.id)}>{inQuote ? 'Remove from quote' : '+ Add to quote list'}</button>
@@ -100,10 +100,10 @@ export default function Products({ go, quote, toggleQuote, preset, scrollToId })
           <div className="section-head reveal"><Tag>Product families</Tag><h2 className="h2">A comprehensive range of precious metals</h2><p className="lead">Six product families covering bullion, refined materials and bespoke products.</p></div>
           <div className="cat-grid">
             {CATEGORIES.map((c, i) => {
-              const sample = PRODUCTS.find((p) => p.category === c.id);
+              const sample = PRODUCTS.find((p) => p.category === c.id && p.img) || PRODUCTS.find((p) => p.category === c.id);
               return (
                 <button key={c.id} className="cat-card reveal" style={{ transitionDelay: (i % 3) * 70 + 'ms' }} onClick={() => pickCat(c.id)}>
-                  <ProductVisual type={sample.type} metal={sample.metal} label={c.id === 'investment' ? '10 g' : c.id === 'cast' || c.id === 'silver' ? '1 kg' : 'Custom'} />
+                  <ProductVisual type={sample.type} metal={sample.metal} label={c.id === 'investment' ? '10 g' : c.id === 'cast' || c.id === 'silver' ? '1 kg' : 'Custom'} img={sample.img} alt={sample.name} />
                   <span className="cat-no">{c.no}</span>
                   <h3 className="h3">{c.name}</h3>
                   <p>{c.desc}</p>
@@ -144,7 +144,7 @@ export default function Products({ go, quote, toggleQuote, preset, scrollToId })
           ) : (
             <div className="empty"><p>No products match these filters.</p><button className="btn btn-ghost" onClick={() => setF(blank)}>Clear filters</button></div>
           )}
-          <p className="note" style={{ marginTop: 22 }}>Specifications shown are indicative. Final availability, fineness and packaging are confirmed on quotation.</p>
+          <p className="note" style={{ marginTop: 22 }}>Product photos and specifications are illustrative. Final availability, fineness and packaging are confirmed on quotation.</p>
         </div>
       </section>
 

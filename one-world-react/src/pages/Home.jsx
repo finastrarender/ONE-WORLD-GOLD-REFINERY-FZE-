@@ -88,10 +88,10 @@ export default function Home({ go }) {
           </div>
           <div className="cat-grid cat-grid-sm">
             {CATEGORIES.map((c, i) => {
-              const sample = PRODUCTS.find((p) => p.category === c.id);
+              const sample = PRODUCTS.find((p) => p.category === c.id && p.img) || PRODUCTS.find((p) => p.category === c.id);
               return (
                 <button key={c.id} className="cat-card reveal" style={{ transitionDelay: (i % 3) * 70 + 'ms' }} onClick={() => go('products', { category: c.id })}>
-                  <ProductVisual type={sample.type} metal={sample.metal} label={c.id === 'investment' ? '10 g' : c.id === 'cast' || c.id === 'silver' ? '1 kg' : 'Custom'} size="sm" />
+                  <ProductVisual type={sample.type} metal={sample.metal} label={c.id === 'investment' ? '10 g' : c.id === 'cast' || c.id === 'silver' ? '1 kg' : 'Custom'} img={sample.img} alt={sample.name} size="sm" />
                   <span className="cat-no">{c.no}</span>
                   <h3 className="h3">{c.short}</h3>
                   <p>{c.desc}</p>
