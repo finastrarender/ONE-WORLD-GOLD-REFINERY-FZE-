@@ -357,8 +357,9 @@ img{max-width:100%;display:block}
 .appform-choice input{accent-color:#dcae13}
 .appform-checks{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:11px!important}
 .appform-actions{display:flex;align-items:center;gap:18px;padding:12px 0}
+.appform-hint{max-width:680px;color:#aaa396;font-size:13px;line-height:1.6}
 .appform-actions [role=status]{color:#d8bd64;font-size:14px}
-@media(max-width:700px){.appform-fields{grid-template-columns:1fr}.appform-heading,.appform-section{padding:22px}.appform-section>h2{font-size:16px}}
+@media(max-width:700px){.appform-fields{grid-template-columns:1fr}.appform-heading,.appform-section{padding:22px}.appform-section>h2{font-size:16px}.appform-actions{align-items:flex-start;flex-direction:column}}
 
 /* custom bullion catalogue and detail */
 .byo-catalogue-section{padding-top:80px}
