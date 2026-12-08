@@ -3,9 +3,9 @@ import { I, PAGES, PRINCIPLES, STEPS, FAQS, BANNER_VIDEOS, FALLBACK_VIDEO, BANNE
 import { Tag, Link, Ingot, useReveal } from './ui.jsx';
 import HeroVideo from './HeroVideo.jsx';
 
-export default function PageHero({ tag, title, text, page, children }) {
+export default function PageHero({ tag, title, text, page, children, className = '' }) {
   return (
-    <section className="curtain hero-sm has-video">
+    <section className={'curtain hero-sm has-video ' + className}>
       <HeroVideo page={page} />
       <div className="wrap center">
         <Tag>{tag}</Tag>

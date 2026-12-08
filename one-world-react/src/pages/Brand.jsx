@@ -10,6 +10,7 @@ export default function Brand({ go, quote = [], toggleQuote = () => {}, onViewPr
     <>
       <PageHero
         page="brand"
+        className="gerrha-hero"
         tag="Saudi Arabia · GERRHA Gold Refinery"
         title="GERRHA Gold Refinery"
         text="GERRHA represents our Saudi branch, connecting regional precious metals requirements with the wider One World Gold Refinery network in Dubai."
