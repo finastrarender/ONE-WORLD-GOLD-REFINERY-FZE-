@@ -26,10 +26,7 @@ export default function Brand({ go, quote = [], toggleQuote = () => {}, onViewPr
             <div className="hero-actions"><Link to="contact" go={(id) => go(id, { interest: 'GERRHA Saudi Branch Enquiry' })} className="btn btn-gold">Contact GERRHA {I.arrow}</Link></div>
           </div>
           <figure className="brand-photo-figure reveal">
-            <div className="gerrha-mark" aria-label="GERRHA Gold Refinery"><span className="gerrha-symbol">◉</span><strong>GERRHA</strong><span>GOLD REFINERY</span></div>
-            <figcaption>
-              <span>GERRHA Gold Refinery · Saudi Arabia</span>
-            </figcaption>
+            <img className="gerrha-logo-image" src="images/gerrha-logo-card.png" alt="GERRHA Gold Refinery emblem and wordmark in gold on navy" />
           </figure>
         </div>
       </section>
