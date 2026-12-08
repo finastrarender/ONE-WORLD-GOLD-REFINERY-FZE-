@@ -24,7 +24,7 @@ const PROFILES = [
 ];
 
 const SUPPORTING_RESOURCES = [
-  { title: 'Responsible sourcing policy', text: 'Our approach to responsible sourcing and supply-chain due diligence.' },
+  { title: 'Responsible sourcing policy', text: 'Our approach to responsible sourcing and supply-chain due diligence.', file: 'documents/responsible-gold-guidance-version-9.pdf' },
   { title: 'LBMA Gold Guidance', text: 'Industry guidance relevant to responsible gold supply chains.' },
   { title: 'Supply chain due diligence', text: 'Information about supplier checks and responsible mineral sourcing.' },
   { title: 'AML & CFT policy', text: 'Our framework for financial crime prevention and customer due diligence.' },
@@ -52,6 +52,7 @@ export default function AccountOpening({ go, scrollToId }) {
     interest: 'Account Opening',
     message: 'I would like to enquire about opening an account. Please advise me of the applicable application forms and due diligence requirements.'
   });
+  const requestDocument = (title) => go('contact', { interest: 'Document Request', message: `Please share the latest approved ${title}.` });
   return (
     <>
       <PageHero
@@ -145,7 +146,9 @@ export default function AccountOpening({ go, scrollToId }) {
                   <h3 className="h3">{resource.title}</h3>
                   <p>{resource.text}</p>
                 </div>
-                <button className="link-btn" onClick={() => requestDocument(resource.title)}>Request resource {I.arrow}</button>
+                {resource.file
+                  ? <a className="link-btn" href={resource.file} target="_blank" rel="noopener noreferrer">Open resource {I.arrow}</a>
+                  : <button className="link-btn" onClick={() => requestDocument(resource.title)}>Request resource {I.arrow}</button>}
               </article>
             ))}
           </div>
