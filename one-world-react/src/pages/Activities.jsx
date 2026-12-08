@@ -16,12 +16,16 @@ export function ServiceDetails({ service, go }) {
         <div className="service-detail-card">
           <Tag>{service.name}</Tag>
           <h2 className="h2" style={{ marginTop: 18 }}>How we support your requirement</h2>
-          <p className="lead">Every engagement is discussed with our team so the material, specifications and appropriate workflow can be understood before proceeding.</p>
+          <p className="lead">{service.intro}</p>
           <div className="list">{service.points.map((point) => <div key={point}><span className="check">{I.check}</span>{point}</div>)}</div>
           <p className="service-detail-note">Scope, feasibility, terms and availability are confirmed with our team for each enquiry.</p>
           <button className="btn btn-gold" onClick={() => go('contact', { interest: service.interest, message: `I would like to enquire about ${service.name}.` })}>{I.spark}Enquire about {service.name}</button>
         </div>
         <div className="service-detail-image"><img className="photo" src={service.id === 'bullion-trading' ? 'images/activities-trading.jpg' : 'images/activities-refinery.jpg'} alt="Gold refinery and precious metals service" /></div>
+      </div>
+      <div className="wrap service-preparation">
+        <div><Tag>Before you enquire</Tag><h2 className="h2" style={{ marginTop: 16 }}>Helpful details to share</h2><p className="muted">Providing a few details helps our team understand your request and guide the conversation.</p></div>
+        <div className="service-preparation-note"><span className="icon-gold">{I.doc}</span><p>{service.prepare}</p></div>
       </div>
       <div className="wrap service-back-wrap"><button className="link-btn" onClick={() => go('activities')}>← All services</button></div>
     </section>
