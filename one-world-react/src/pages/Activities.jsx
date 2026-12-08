@@ -8,9 +8,34 @@ import FAQ from '../components/FAQ.jsx';
 import CTA from '../components/CTA.jsx';
 
 export default function Activities({ go }) {
+  const services = [
+    { name: 'Refining', interest: 'Gold Refinery', text: 'Controlled processing of gold-bearing material, supported by technical assessment and quality verification.' },
+    { name: 'Assaying', interest: 'Assaying', text: 'Analytical assessment to help determine precious metal content and support informed transactions.' },
+    { name: 'Smelting', interest: 'Smelting', text: 'Specialist melting and material preparation as part of an agreed precious metals workflow.' },
+    { name: 'Bullion Trading', interest: 'Precious Metals Trading', text: 'Precious metals trading supported by counterparty engagement, due diligence and clear documentation.' },
+    { name: 'Minting Coins & Bars', interest: 'Minting Coins & Bars', text: 'Custom coin and bar concepts for business, investment and commemorative requirements.' },
+    { name: 'Precious Stones Separation', interest: 'Precious Stones Separation', text: 'Separation and handling discussions for materials containing precious metals and stones.' },
+    { name: 'Corporate Gifting', interest: 'Corporate Gifting', text: 'Bespoke precious metal gifting concepts for corporate milestones and occasions.' }
+  ];
   return (
     <>
       <PageHero page="activities" tag="Our activities" title="Expertise across the gold value chain" text="Our activities bring together the commercial movement of precious metals and the specialist discipline of gold refining." />
+
+      <section className="section" style={{ paddingTop: 20 }}>
+        <div className="wrap">
+          <div className="section-head reveal"><Tag>Services</Tag><h2 className="h2">Precious metals services</h2><p className="lead">Explore our services and contact our team to discuss your specific requirement.</p></div>
+          <div className="grid3">
+            {services.map((service, index) => (
+              <button className="fcard reveal activity-service" type="button" key={service.name} style={{ textAlign: 'left', transitionDelay: index * 60 + 'ms' }} onClick={() => go('contact', { interest: service.interest, message: `I would like to enquire about ${service.name}.` })}>
+                <span className="activity-service-number">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="h3">{service.name}</h3>
+                <p>{service.text}</p>
+                <span className="activity-service-link">Enquire about this service {I.arrow}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section" style={{ paddingTop: 20 }}>
         <div className="wrap detail">

@@ -117,6 +117,11 @@ img{max-width:100%;display:block}
 .icon-gold{width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#fff27a,#f5c518 50%,#d99a06);display:grid;place-items:center;color:#140f00;box-shadow:0 8px 24px rgba(245,197,24,.25);flex:none}
 .fcard .h3{margin-top:auto;padding-top:48px}
 .fcard p{margin:8px 0 0;color:var(--muted);font-size:14px}
+.activity-service{width:100%;min-height:300px;padding:26px;background:var(--card);color:var(--text);font:inherit;cursor:pointer}
+.activity-service-number{color:var(--gold2);font-size:12px;letter-spacing:.12em}
+.activity-service .h3{margin-top:auto;padding-top:38px}
+.activity-service p{min-height:66px}
+.activity-service-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--gold2);font-size:13px}
 
 /* big activity cards */
 .acard{position:relative;overflow:hidden;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-height:520px}
