@@ -82,11 +82,11 @@ export const MENU = [
   { id: 'about', label: 'About' },
   { id: 'activities', label: 'Activities' },
   { id: 'account-opening', label: 'Account Opening' },
-  { id: 'brand', label: 'Our Brand' },
   { label: 'Products', children: [
     { id: 'products', label: 'All Products', d: 'Bullion, granules and precious metals' },
     { id: 'collections', label: 'Collections', d: 'Minted, cast, special editions and custom' },
-    { id: 'build-your-own', label: 'Build Your Bars & Coins', d: 'Create a custom product enquiry' }
+    { id: 'build-your-own', label: 'Build Your Bars & Coins', d: 'Create a custom product enquiry' },
+    { id: 'brand', label: 'GERRHA Gold Refinery', d: 'Explore the GERRHA gold refinery brand' }
   ] },
   { label: 'Compliance', children: [
     { id: 'accreditations', label: 'Accreditations & Standards', d: 'Quality, certifications and compliance' },
