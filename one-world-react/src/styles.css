@@ -301,57 +301,56 @@ img{max-width:100%;display:block}
 .opening-cta-inner .lead{max-width:620px}
 .opening-cta-actions{display:flex;flex-direction:column;gap:10px;flex:none}
 
-/* custom bullion builder */
-.byo-section{padding-top:96px}
-.byo-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.65fr);gap:20px;align-items:start}
-.byo-form,.byo-summary{border:1px solid var(--line);border-radius:22px;background:var(--card)}
-.byo-form{padding:32px}
-.byo-fieldset{min-width:0;padding:0 0 26px;margin:0 0 26px;border:0;border-bottom:1px solid var(--line)}
-.byo-fieldset legend{display:flex;align-items:center;gap:12px;padding:0;margin-bottom:16px;font-size:16px;font-weight:500}
-.byo-fieldset legend span,.byo-next-step>span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;border:1px solid rgba(245,197,24,.28);background:rgba(245,197,24,.08);color:var(--gold);font-size:11px}
-.byo-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:380px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#070706}
-.byo-segment button,.byo-units button{min-height:42px;padding:0 18px;border:1px solid transparent;border-radius:10px;background:transparent;color:#aaa497;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.byo-segment button.selected,.byo-units button.selected{border-color:rgba(245,197,24,.36);background:rgba(245,197,24,.12);color:var(--gold2)}
-.byo-shape-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.byo-shape-card{display:flex;min-height:116px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid var(--line);border-radius:14px;background:#080807;color:#cfc9bb;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
-.byo-shape-card:hover{transform:translateY(-2px);border-color:rgba(245,197,24,.35)}
-.byo-shape-card.selected{border-color:var(--gold);background:rgba(245,197,24,.07);color:#fff}
-.byo-shape-card span{font-size:12px}
-.byo-shape-preview{width:80px;height:58px;overflow:visible;color:#f5c518;fill:currentColor;stroke:rgba(255,244,197,.7);stroke-width:1.5;stroke-linejoin:round;filter:drop-shadow(0 5px 8px rgba(245,197,24,.2))}
-.byo-shape-preview.silver{color:#c4cbd3;stroke:rgba(255,255,255,.7);filter:drop-shadow(0 5px 8px rgba(200,210,220,.16))}
+/* custom bullion catalogue and detail */
+.byo-catalogue-section{padding-top:80px}
+.byo-catalog-grid,.byo-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.byo-product-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .2s,transform .2s}
+.byo-product-card:hover{transform:translateY(-3px);border-color:rgba(245,197,24,.35)}
+.byo-product-art{position:relative;display:flex;width:100%;min-height:220px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px 18px;border:0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 70%,rgba(245,197,24,.12),transparent 62%),linear-gradient(145deg,#17150f,#090908);cursor:pointer}
+.byo-art-label,.byo-art-caption{color:#938d80;font-size:9px;letter-spacing:.13em}
+.byo-art-label{position:absolute;top:16px;left:18px}
+.byo-art-caption{font-size:10px;letter-spacing:.03em}
+.byo-shape-preview{width:150px;height:108px;overflow:visible;color:#e2b735;fill:currentColor;stroke:rgba(255,241,185,.72);stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 8px 10px rgba(0,0,0,.32))}
+.byo-shape-preview.silver{color:#c4cbd3;stroke:rgba(255,255,255,.72)}
 .byo-shape-preview .byo-shape-cutout{fill:#11100d;stroke:rgba(255,244,197,.6)}
-.byo-units{display:flex;gap:6px;margin-bottom:16px}
-.byo-units button{min-width:84px;min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13px}
-.byo-input-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.byo-form .field{min-width:0}
-.byo-form .field>span{font-size:13px;color:#cfc9bb}
-.byo-form .field>span small{color:var(--muted)}
-.byo-form .field input,.byo-form .field select,.byo-form .field textarea{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:#060605;color:#fff;padding:0 14px;outline:none}
-.byo-form .field select{color-scheme:dark;cursor:pointer}
-.byo-form .field textarea{height:112px;padding:12px 14px;resize:vertical}
-.byo-form .field input:focus,.byo-form .field select:focus,.byo-form .field textarea:focus{border-color:var(--gold)}
-.byo-notes{display:flex;margin-top:2px}
-.byo-summary{position:sticky;top:104px;overflow:hidden}
-.byo-summary-preview{display:flex;min-height:245px;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 70%,rgba(245,197,24,.14),transparent 62%),linear-gradient(145deg,#17150f,#090908);border-bottom:1px solid var(--line)}
-.byo-summary-kicker{color:#a7a194;font-size:10px;letter-spacing:.13em}
-.byo-summary-preview .byo-shape-preview{width:min(230px,70%);height:140px;filter:drop-shadow(0 14px 18px rgba(245,197,24,.2))}
-.byo-summary-preview .byo-shape-preview.silver{filter:drop-shadow(0 14px 18px rgba(200,210,220,.18))}
-.byo-preview-caption{color:#8e887c;font-size:11px}
-.byo-summary-body{padding:26px}
-.byo-summary-body .h3{margin-top:16px;font-size:19px}
-.byo-summary-body dl{display:flex;flex-direction:column;gap:0;margin:20px 0}
-.byo-summary-body dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
-.byo-summary-body dt{color:var(--muted)}
-.byo-summary-body dd{margin:0;text-align:right}
-.byo-disclaimer{margin:0 0 18px;color:#999386;font-size:12px;line-height:1.6}
-.byo-summary-body .btn{width:100%}
-.byo-summary-body .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.byo-product-copy{padding:20px 22px 22px}
+.byo-product-type{color:#a59e90;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.byo-product-copy .h3{margin-top:8px;font-size:18px}
+.byo-product-copy p{min-height:42px;margin:8px 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.byo-product-copy .link-btn{display:inline-flex}
+.byo-catalogue-note{max-width:760px;margin:26px auto 0;color:#928c80;text-align:center;font-size:12px;line-height:1.6}
+.byo-detail-section{padding:132px 0 72px}
+.byo-back{margin-bottom:26px}
+.byo-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:48px;align-items:start}
+.byo-detail-visual{position:relative;display:flex;min-height:500px;flex-direction:column;align-items:center;justify-content:center;gap:20px;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 68%,rgba(245,197,24,.14),transparent 64%),linear-gradient(145deg,#17150f,#090908)}
+.byo-detail-visual .byo-shape-preview{width:min(68%,360px);height:240px}
+.byo-detail-info{padding:8px 0}
+.byo-detail-info .h1{margin-top:20px;font-size:clamp(34px,4vw,48px)}
+.byo-detail-lead{margin:14px 0 0;color:#d4cfc3;font-size:16px}
+.byo-detail-copy{margin:12px 0 26px;color:var(--muted);font-size:14px}
+.byo-detail-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.byo-option{display:flex;min-width:0;flex-direction:column;gap:9px;padding:0;margin:0;border:0}
+.byo-option legend,.byo-option-label{padding:0;color:#d2cdbf;font-size:13px}
+.byo-segment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#070706}
+.byo-segment button,.byo-units button{min-height:38px;padding:0 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aaa497;cursor:pointer;transition:background .2s,border-color .2s,color .2s;font-size:13px}
+.byo-segment button.selected,.byo-units button.selected{border-color:rgba(245,197,24,.36);background:rgba(245,197,24,.12);color:var(--gold2)}
+.byo-weight-option{grid-column:1/-1}
+.byo-units{display:flex;flex-wrap:wrap;gap:6px}
+.byo-units button{min-width:74px;border:1px solid var(--line);border-radius:999px}
+.byo-option select,.byo-option input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#060605;color:#fff;outline:none}
+.byo-option select{color-scheme:dark}
+.byo-option input:focus,.byo-option select:focus{border-color:var(--gold)}
+.byo-custom-weight{margin-top:2px}
+.byo-detail-spec{display:flex;flex-direction:column;margin:22px 0 14px}
+.byo-detail-spec div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.byo-detail-spec dt{color:var(--muted)}
+.byo-detail-spec dd{margin:0;text-align:right}
+.byo-detail-disclaimer{margin:0 0 18px;color:#999386;font-size:12px;line-height:1.6}
+.byo-enquire-btn{width:100%}
+.byo-enquire-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
 .byo-validation{margin:8px 0 0;color:#e3b4a3;font-size:12px}
-.byo-process{padding-top:12px}
-.byo-next-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.byo-next-step{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.byo-next-step .h3{margin-top:20px;font-size:18px}
-.byo-next-step p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.byo-related-section{padding-top:32px}
+.byo-related-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
@@ -367,10 +366,11 @@ img{max-width:100%;display:block}
   .menu-btn{display:block}
   .navbar-inner{width:100%;justify-content:space-between}
   .grid3{grid-template-columns:1fr 1fr}
-  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-resource-grid,.opening-checklist-grid,.brand-story-grid,.byo-layout,.byo-next-steps{grid-template-columns:1fr}
+  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-resource-grid,.opening-checklist-grid,.brand-story-grid,.byo-detail-grid{grid-template-columns:1fr}
   .sticky-card{position:relative;top:0}
   .opening-intro{position:relative;top:0}
-  .byo-summary{position:relative;top:0}
+  .byo-detail-visual{min-height:360px}
+  .byo-catalog-grid,.byo-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opening-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}
   .opening-cta-actions{flex-direction:row;flex-wrap:wrap}
   .brand-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}
@@ -384,9 +384,13 @@ img{max-width:100%;display:block}
 @media(max-width:600px){
   .wrap{width:calc(100% - 32px)}
   .grid3,.fields,.fcols,.opening-steps,.opening-profiles{grid-template-columns:1fr}
-  .byo-form{padding:22px 18px}
-  .byo-shape-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .byo-summary-body{padding:22px}
+  .byo-detail-section{padding-top:112px}
+  .byo-detail-visual{min-height:290px}
+  .byo-product-art{min-height:172px;padding:28px 12px}
+  .byo-product-copy{padding:16px}
+  .byo-product-copy p{min-height:0;font-size:12px}
+  .byo-shape-preview{width:116px;height:84px}
+  .byo-detail-options{grid-template-columns:1fr}
   .opening-document{grid-template-columns:56px 1fr;gap:16px;padding:20px}
   .opening-document-number{width:56px;height:56px;font-size:26px}
   .opening-document .btn{grid-column:2;justify-self:start}
