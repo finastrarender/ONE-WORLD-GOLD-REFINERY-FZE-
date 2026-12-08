@@ -80,7 +80,7 @@ function ShapeCard({ shape, onView }) {
         <span className="byo-product-copy">
           <span className="byo-product-type">Custom bullion design</span>
           <span className="h3">{shape.label}</span>
-          <span className="byo-shape-prompt">Choose this shape {I.arrow}</span>
+          <span className="byo-shape-prompt">Choose this shape</span>
         </span>
       </button>
     </article>
