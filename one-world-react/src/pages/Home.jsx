@@ -29,10 +29,6 @@ export default function Home({ go }) {
         <div className="showcase reveal">
           <img className="photo" src="images/home-showcase.jpg" alt="Stacked gold bars on a workbench in a refinery workshop" />
           <div className="photo-shade shade-soft" aria-hidden="true"></div>
-          <div className="chip" style={{ left: 28, top: 32 }}><span className="dot">{I.bars}</span><span><b>Metals trading</b><br /><span className="muted" style={{ fontSize: 12 }}>Unworked gold & precious metals</span></span></div>
-          <div className="chip" style={{ right: 28, top: 32 }}><span className="dot">{I.flame}</span><span><b>Gold refining</b><br /><span className="muted" style={{ fontSize: 12 }}>Controlled workflows</span></span></div>
-          <div className="chip hide-sm" style={{ left: 60, bottom: 40 }}><span className="dot">{I.shield}</span><b>Due diligence</b></div>
-          <div className="chip hide-sm" style={{ right: 60, bottom: 40 }}><span className="dot">{I.doc}</span><b>Documented controls</b></div>
         </div>
       </div>
 
