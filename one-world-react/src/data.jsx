@@ -10,6 +10,7 @@ export const BANNER_VIDEOS = {
   activities: 'videos/activities-hero.mp4',
   contact: 'videos/contact-hero.mp4',
   'account-opening': 'videos/about-hero.mp4',
+  brand: 'videos/about-hero.mp4',
   products: 'hero-gold.mp4',
   collections: 'videos/activities-hero.mp4',
   accreditations: 'videos/about-hero.mp4',
@@ -22,6 +23,7 @@ export const BANNER_POSTERS = { // still images shown while each video loads
   activities: 'videos/activities-hero-poster.jpg',
   contact: 'videos/contact-hero-poster.jpg',
   'account-opening': 'videos/about-hero-poster.jpg',
+  brand: 'videos/about-hero-poster.jpg',
   products: 'hero-gold-poster.jpg',
   collections: 'videos/activities-hero-poster.jpg',
   accreditations: 'videos/about-hero-poster.jpg',
@@ -68,6 +70,7 @@ export const PAGES = [
   { id: 'accreditations', label: 'Accreditations & Standards' },
   { id: 'policies', label: 'Policies & Governance' },
   { id: 'account-opening', label: 'Account Opening' },
+  { id: 'brand', label: 'Our Brand' },
   { id: 'contact', label: 'Contact Us' }
 ];
 /* Main menu: plain links and dropdown groups */
@@ -76,6 +79,7 @@ export const MENU = [
   { id: 'about', label: 'About' },
   { id: 'activities', label: 'Activities' },
   { id: 'account-opening', label: 'Account Opening' },
+  { id: 'brand', label: 'Our Brand' },
   { label: 'Products', children: [
     { id: 'products', label: 'All Products', d: 'Bullion, granules and precious metals' },
     { id: 'collections', label: 'Collections', d: 'Minted, cast, special editions and custom' }

@@ -8,6 +8,7 @@ const BANNER_VIDEOS = {
     home: 'hero-gold.mp4',
     about: 'videos/about-hero.mp4',
     activities: 'videos/activities-hero.mp4',
+    brand: 'videos/about-hero.mp4',
     contact: 'videos/contact-hero.mp4'
 };
 const FALLBACK_VIDEO = 'hero-gold.mp4';
@@ -15,6 +16,7 @@ const BANNER_POSTERS = {
     home: 'hero-gold-poster.jpg',
     about: 'videos/about-hero-poster.jpg',
     activities: 'videos/activities-hero-poster.jpg',
+    brand: 'videos/about-hero-poster.jpg',
     contact: 'videos/contact-hero-poster.jpg'
 };
 function HeroVideo({ page }) {
@@ -81,6 +83,7 @@ const PAGES = [
     { id: 'about', label: 'About' },
     { id: 'activities', label: 'Activities' },
     { id: 'account-opening', label: 'Account Opening' },
+    { id: 'brand', label: 'Our Brand' },
     { id: 'contact', label: 'Contact Us' }
 ];
 const PRINCIPLES = [
@@ -425,6 +428,62 @@ function About({ go }) {
                 React.createElement(PrinciplesGrid, null))),
         React.createElement(CTA, { go: go })));
 }
+/* ---------- BRAND ---------- */
+function Brand({ go }) {
+    const values = [
+        ['01', 'Integrity', 'Fair dealing, clear communication and professional conduct in every relationship.'],
+        ['02', 'Precision', 'Careful assessment and disciplined processes across trading and refining.'],
+        ['03', 'Partnership', 'Long-term commercial relationships built on reliability and mutual respect.']
+    ];
+    const expressions = [
+        ['01', 'A considered palette', 'Deep, quiet backgrounds give space to content. Gold is used with restraint to signal value and guide attention.', 'brand-palette'],
+        ['02', 'Clarity in every detail', 'Readable typography, direct language and clear product specifications make important information easy to find.', 'brand-type'],
+        ['03', 'Product-led imagery', 'A composed, material-first visual style keeps the focus on precious metals, skilled process and the details that matter.', 'brand-imagery']
+    ];
+    return (React.createElement(React.Fragment, null,
+        React.createElement(PageHero, { page: "brand", tag: "Our brand", title: "Precious metals, guided by purpose", text: "Our identity reflects the way we work: with integrity, technical discipline and care for lasting business relationships." }),
+        React.createElement("section", { className: "section brand-story" },
+            React.createElement("div", { className: "wrap brand-story-grid" },
+                React.createElement("div", { className: "brand-story-copy reveal" },
+                    React.createElement(Tag, null, "Our story"),
+                    React.createElement("h2", { className: "h2" }, "One business.", React.createElement("br", null), "Two complementary disciplines."),
+                    React.createElement("p", { className: "lead" }, "One World Gold Refinery FZE brings precious metals trading and gold refining together under one standard of conduct."),
+                    React.createElement("p", null, "From the first conversation to the final documentation, we aim to make each stage clear, considered and accountable.")),
+                React.createElement("div", { className: "brand-story-visual reveal", "aria-hidden": "true" },
+                    React.createElement("span", { className: "brand-story-orbit", "aria-hidden": "true" }, "Au"),
+                    React.createElement("span", { className: "brand-story-caption" }, "ONE WORLD", React.createElement("br", null), "GOLD REFINERY FZE")))),
+        React.createElement("section", { className: "section brand-values" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "section-head reveal" },
+                    React.createElement(Tag, null, "What guides us"),
+                    React.createElement("h2", { className: "h2" }, "A standard expressed through action"),
+                    React.createElement("p", { className: "lead" }, "The qualities behind our identity are the same ones we bring to our work.")),
+                React.createElement("div", { className: "brand-value-grid" }, values.map(([n, title, text]) => React.createElement("article", { className: "brand-value-card reveal", key: n },
+                    React.createElement("span", { className: "brand-number" }, n),
+                    React.createElement("h3", { className: "h3" }, title),
+                    React.createElement("p", null, text)))))),
+        React.createElement("section", { className: "section brand-expression" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "section-head reveal" },
+                    React.createElement(Tag, null, "Our visual language"),
+                    React.createElement("h2", { className: "h2" }, "Quiet confidence, clear information"),
+                    React.createElement("p", { className: "lead" }, "A refined visual system lets the material and the message speak for themselves.")),
+                React.createElement("div", { className: "brand-expression-grid" }, expressions.map(([n, title, text, visual]) => React.createElement("article", { className: "brand-expression-card reveal", key: n },
+                    React.createElement("div", { className: `brand-expression-visual ${visual}`, "aria-hidden": "true" },
+                        visual === 'brand-palette' && React.createElement(React.Fragment, null, React.createElement("i", null), React.createElement("i", null), React.createElement("i", null)),
+                        visual === 'brand-type' && React.createElement(React.Fragment, null, React.createElement("b", null, "Aa"), React.createElement("span", null, "Clear at every size")),
+                        visual === 'brand-imagery' && React.createElement("span", null, I.bars)),
+                    React.createElement("span", { className: "brand-number" }, n),
+                    React.createElement("h3", { className: "h3" }, title),
+                    React.createElement("p", null, text)))))),
+        React.createElement("section", { className: "brand-cta" },
+            React.createElement("div", { className: "wrap brand-cta-inner reveal" },
+                React.createElement("div", null,
+                    React.createElement(Tag, null, "One World Gold Refinery FZE"),
+                    React.createElement("h2", { className: "h2" }, "A clear standard, from first contact onward."),
+                    React.createElement("p", { className: "lead" }, "Talk to our team about a trading or refining requirement.")),
+                React.createElement(Link, { to: "contact", go: go, className: "btn btn-gold" }, I.spark, "Send an enquiry")))));
+}
 /* ---------- ACTIVITIES ---------- */
 function Activities({ go }) {
     return (React.createElement(React.Fragment, null,
@@ -720,7 +779,7 @@ function App() {
     useEffect(() => { if (lenisRef.current)
         requestAnimationFrame(() => lenisRef.current && lenisRef.current.resize()); }, [page]);
     useReveal();
-    const View = { home: Home, about: About, activities: Activities, 'account-opening': AccountOpening, contact: Contact }[page];
+    const View = { home: Home, about: About, activities: Activities, 'account-opening': AccountOpening, brand: Brand, contact: Contact }[page];
     return (React.createElement(React.Fragment, null,
         React.createElement(Navbar, { page: page, go: go }),
         React.createElement("main", { key: page },
