@@ -28,7 +28,7 @@ const SUPPORTING_RESOURCES = [
   { title: 'LBMA Gold Guidance', text: 'Industry guidance relevant to responsible gold supply chains.' },
   { title: 'Supply chain due diligence', text: 'Information about supplier checks and responsible mineral sourcing.' },
   { title: 'AML & CFT policy', text: 'Our framework for financial crime prevention and customer due diligence.' },
-  { title: 'OECD due diligence guidance', text: 'Guidance for responsible mineral supply chains from conflict-affected and high-risk areas.' }
+  { title: 'OECD due diligence guidance', text: 'Guidance for responsible mineral supply chains from conflict-affected and high-risk areas.', file: 'documents/moe-due-diligence-regulations-v9-en.pdf' }
 ];
 
 const ACCOUNT_CHECKLIST = [
