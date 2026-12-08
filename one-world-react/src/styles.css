@@ -313,6 +313,7 @@ img{max-width:100%;display:block}
 .byo-art-label{position:absolute;top:16px;left:18px}
 .byo-art-caption{font-size:10px;letter-spacing:.03em}
 .byo-shape-preview{width:150px;height:108px;overflow:visible;color:#e2b735;fill:currentColor;stroke:rgba(255,241,185,.72);stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 8px 10px rgba(0,0,0,.32))}
+.byo-shape-image{display:block;width:min(76%,300px);height:170px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
 .byo-shape-preview.silver{color:#c4cbd3;stroke:rgba(255,255,255,.72)}
 .byo-shape-preview .byo-shape-cutout{fill:#11100d;stroke:rgba(255,244,197,.6)}
 .byo-product-copy{display:flex;flex-direction:column;padding:20px 22px 22px}
@@ -325,6 +326,7 @@ img{max-width:100%;display:block}
 .byo-detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:48px;align-items:start}
 .byo-detail-visual{position:relative;display:flex;min-height:500px;flex-direction:column;align-items:center;justify-content:center;gap:20px;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 50% 68%,rgba(245,197,24,.14),transparent 64%),linear-gradient(145deg,#17150f,#090908)}
 .byo-detail-visual .byo-shape-preview{width:min(68%,360px);height:240px}
+.byo-detail-visual .byo-shape-image{width:min(82%,440px);height:340px}
 .byo-detail-info{padding:8px 0}
 .byo-detail-info .h1{margin-top:20px;font-size:clamp(34px,4vw,48px)}
 .byo-detail-lead{margin:14px 0 0;color:#d4cfc3;font-size:16px}
@@ -371,6 +373,7 @@ img{max-width:100%;display:block}
   .sticky-card{position:relative;top:0}
   .opening-intro{position:relative;top:0}
   .byo-detail-visual{min-height:360px}
+  .byo-detail-visual .byo-shape-image{height:250px}
   .byo-catalog-grid,.byo-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opening-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}
   .opening-cta-actions{flex-direction:row;flex-wrap:wrap}

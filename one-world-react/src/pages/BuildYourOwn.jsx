@@ -7,18 +7,21 @@ export const CUSTOM_SHAPES = [
   {
     id: 'heart',
     label: 'Heart Shape',
+    image: '/images/custom-shapes/09_custom_heart_shape_gold.png',
     blurb: 'A heart-form design for a bespoke bullion or commemorative enquiry.',
     detail: 'Explore a heart-shaped concept and tell us how you would like it specified.'
   },
   {
     id: 'oval',
     label: 'Oval Shape',
+    image: '/images/custom-shapes/10_custom_oval_shape_gold.png',
     blurb: 'An oval design concept for a custom precious-metals enquiry.',
     detail: 'An oval profile offers a distinctive starting point for a custom design discussion.'
   },
   {
     id: 'plaque',
     label: 'Plaques & Trophies',
+    image: '/images/custom-shapes/11_custom_plaques_and_trophies_gold.png',
     blurb: 'Plaque and trophy concepts for commemorative or recognition enquiries.',
     detail: 'Share the intended occasion and preferred outline for a plaque or trophy concept.'
   },
@@ -37,6 +40,7 @@ export const CUSTOM_SHAPES = [
   {
     id: 'star',
     label: 'Star Shape',
+    image: '/images/custom-shapes/12_custom_star_shape_gold.png',
     blurb: 'A star-form concept for a special-occasion custom enquiry.',
     detail: 'Share your preferred star design and occasion for a custom product discussion.'
   }
@@ -49,6 +53,7 @@ const WEIGHTS = {
 };
 
 function ShapePreview({ shape, metal = 'Gold' }) {
+  if (shape.image) return <img className="byo-shape-image" src={shape.image} alt={shape.label + ' custom gold design concept'} />;
   const classes = 'byo-shape-preview' + (metal === 'Silver' ? ' silver' : '');
   return (
     <svg className={classes} viewBox="0 0 120 86" aria-hidden="true">
@@ -68,7 +73,7 @@ function ShapeCard({ shape, onView }) {
       <button className="byo-shape-choice" onClick={() => onView(shape.id)} aria-label={'Choose ' + shape.label}>
         <span className="byo-product-art">
           <span className="byo-art-label">DESIGN CONCEPT</span>
-          <ShapePreview shape={shape.id} />
+          <ShapePreview shape={shape} />
           <span className="byo-art-caption">Illustrative shape only</span>
         </span>
         <span className="byo-product-copy">
@@ -118,7 +123,7 @@ function ShapeDetails({ shape, go, onViewShape }) {
           <div className="byo-detail-grid">
             <div className="byo-detail-visual">
               <span className="byo-art-label">DESIGN CONCEPT</span>
-              <ShapePreview shape={shape.id} metal={metal} />
+              <ShapePreview shape={shape} metal={metal} />
               <span className="byo-art-caption">Illustrative shape only · not a product photograph</span>
             </div>
             <div className="byo-detail-info">
