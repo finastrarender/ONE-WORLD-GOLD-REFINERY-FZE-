@@ -5,7 +5,7 @@
    with these names. If a page's video is missing, the banner falls back to
    hero-gold.mp4, and if that is missing too, to the gold curtain effect. */
 export const BANNER_VIDEOS = {
-  home: 'hero-gold.mp4',
+  home: 'videos/home-hero-inspection.mp4',
   about: 'videos/about-hero.mp4',
   activities: 'videos/activities-hero.mp4',
   contact: 'videos/contact-hero.mp4',
