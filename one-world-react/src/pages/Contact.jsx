@@ -20,9 +20,9 @@ export default function Contact({ preset, quote = [], toggleQuote, setQuote, go 
       <section className="section" style={{ paddingTop: 20 }}>
         <div className="wrap">
           <div className="info3">
-            <div className="info reveal"><span className="icon-gold">{I.mail}</span><div><small>Email us</small><b>[Insert official email address]</b></div></div>
+            <div className="info reveal"><span className="icon-gold">{I.mail}</span><div><small>Email us</small><b>info@oneworldgoldrefinary.com</b></div></div>
             <div className="info reveal"><span className="icon-gold">{I.phone}</span><div><small>Call us</small><b>[Insert official contact number]</b></div></div>
-            <div className="info reveal"><span className="icon-gold">{I.pin}</span><div><small>Visit us</small><b>[Insert registered address]</b><small style={{ marginTop: 2 }}>United Arab Emirates</small></div></div>
+            <div className="info reveal"><span className="icon-gold">{I.pin}</span><div><small>Visit us</small><b>UAE</b><small style={{ marginTop: 2 }}>United Arab Emirates</small></div></div>
           </div>
           <div className="contact-grid">
             <div className="sticky-card reveal" style={{ position: 'relative', top: 0 }}>

@@ -43,18 +43,28 @@ const FORMS = {
 function Field({ item, index }) {
  const id = `f-${index}`;
  if (item.type === 'choice') return <fieldset className="appform-choice"><legend>{item.label}</legend><div>{item.options.map((o,i)=><label key={o}><input type="radio" name={item.label} value={o}/> {o}</label>)}</div></fieldset>;
- if (item.type === 'checks') return <fieldset className="appform-choice"><legend>{item.label}</legend><div className="appform-checks">{item.options.map((o,i)=><label key={o}><input type="checkbox" name={`${item.label} - ${i}`} value={o}/> {o}</label>)}</div></fieldset>;
+ if (item.type === 'checks') return <fieldset className="appform-choice"><legend>{item.label}</legend><div className="appform-checks">{item.options.map((o,i)=><label key={o}><input type="checkbox" name={`${item.label} — ${o}`} value="Selected"/> {o}</label>)}</div></fieldset>;
  return <label className="appform-field"><span>{item.label}</span>{item.type==='area'?<textarea name={item.label} rows="3"/>:<input name={item.label} type={item.type||'text'}/>}</label>;
 }
 export default function ApplicationForms({ go, formId }) {
  const form = FORMS[formId] || FORMS['account-opening'];
  const sendForm = (e) => {
    e.preventDefault();
-   const data = new FormData(e.currentTarget);
-   const answers = [...data.entries()].map(([key, value]) => `${key}: ${value}`).join('\n');
+   const groups = new Map();
+   e.currentTarget.querySelectorAll('[name]').forEach((control) => {
+     const value = control.type === 'checkbox' || control.type === 'radio'
+       ? (control.checked ? control.value : '')
+       : control.value;
+     if (!String(value).trim()) return;
+     const heading = control.closest('.appform-section')?.querySelector('h2')?.textContent || form.title;
+     if (!groups.has(heading)) groups.set(heading, []);
+     groups.get(heading).push(`${control.name}: ${value}`);
+   });
+   const answers = [...groups.entries()].map(([heading, rows]) => `${heading}\n${rows.join('\n')}`).join('\n\n');
    const subject = encodeURIComponent(`${form.title} - Completed`);
-   const body = encodeURIComponent(`Please find my completed ${form.title} below. I will attach my digital signature file to this email before sending.\n\n${answers}\n\nAuthorized digital signature: ${data.get('Digital signature (type full name)') || '[Add your full name]'}\n`);
-   window.location.href = `mailto:?subject=${subject}&body=${body}`;
+   const signature = e.currentTarget.querySelector('[name="Digital signature (type full name)"]')?.value || '';
+   const body = encodeURIComponent(`Please find my completed ${form.title} below. I will attach my digital signature file to this email before sending.\n\n${answers}\n\n${signature ? `Digital signature: ${signature}\n` : ''}`);
+   window.location.href = `mailto:info@oneworldgoldrefinary.com?subject=${subject}&body=${body}`;
  };
- return <div className="appform-page"><div className="wrap"><button className="link-btn appform-back" onClick={()=>go('account-opening')}>← Back to Account Opening</button><header className="appform-heading"><Tag>One World Gold Refinery · Application</Tag><h1 className="h1">{form.title}</h1><p className="lead">Complete all applicable sections. Fields follow the supplied {form.pages}-page document.</p></header><form className="appform" onSubmit={sendForm}>{form.sections.map(([title,items],si)=><section className="appform-section" key={title}><h2>{si+1}. {title}</h2><div className="appform-fields">{items.map((item,ii)=><Field key={ii} item={typeof item==='string'?choice(item,['Yes','No','N/A']):item} index={`${si}-${ii}`}/>)}</div></section>)}<div className="appform-actions"><button className="btn btn-gold" type="submit">Prepare Email to One World {I.arrow}</button><span className="appform-hint">Opens your email app with the completed answers. Enter One World’s official email address, review the draft, attach your digital signature file, then send it.</span></div></form></div></div>;
+ return <div className="appform-page"><div className="wrap"><button className="link-btn appform-back" onClick={()=>go('account-opening')}>← Back to Account Opening</button><header className="appform-heading"><Tag>One World Gold Refinery · Application</Tag><h1 className="h1">{form.title}</h1><p className="lead">Complete all applicable sections. Fields follow the supplied {form.pages}-page document.</p></header><form className="appform" onSubmit={sendForm}>{form.sections.map(([title,items],si)=><section className="appform-section" key={title}><h2>{si+1}. {title}</h2><div className="appform-fields">{items.map((item,ii)=><Field key={ii} item={typeof item==='string'?choice(item,['Yes','No','N/A']):item} index={`${si}-${ii}`}/>)}</div></section>)}<div className="appform-actions"><button className="btn btn-gold" type="submit">Prepare Email to One World {I.arrow}</button><span className="appform-hint">Opens an email addressed to info@oneworldgoldrefinary.com with the completed answers. Review the draft, attach your digital signature file, then send it.</span></div></form></div></div>;
 }
