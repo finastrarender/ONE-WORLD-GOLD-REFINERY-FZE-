@@ -3,20 +3,50 @@ import { I } from '../data.jsx';
 import { Tag } from '../components/ui.jsx';
 import PageHero from '../components/PageHero.jsx';
 
+export const CUSTOM_SHAPES = [
+  {
+    id: 'heart',
+    label: 'Heart Shape',
+    blurb: 'A heart-form design for a bespoke bullion or commemorative enquiry.',
+    detail: 'Explore a heart-shaped concept and tell us how you would like it specified.'
+  },
+  {
+    id: 'oval',
+    label: 'Oval Shape',
+    blurb: 'An oval design concept for a custom precious-metals enquiry.',
+    detail: 'An oval profile offers a distinctive starting point for a custom design discussion.'
+  },
+  {
+    id: 'plaque',
+    label: 'Plaques & Trophies',
+    blurb: 'Plaque and trophy concepts for commemorative or recognition enquiries.',
+    detail: 'Share the intended occasion and preferred outline for a plaque or trophy concept.'
+  },
+  {
+    id: 'rectangular',
+    label: 'Rectangular Shape',
+    blurb: 'A classic rectangular form for a custom bar design enquiry.',
+    detail: 'Use the familiar rectangular profile as the starting point for a bespoke bar enquiry.'
+  },
+  {
+    id: 'round',
+    label: 'Round Shape',
+    blurb: 'A round design concept for custom coin or medallion enquiries.',
+    detail: 'A round profile can be discussed as a starting point for a custom coin or medallion.'
+  },
+  {
+    id: 'star',
+    label: 'Star Shape',
+    blurb: 'A star-form concept for a special-occasion custom enquiry.',
+    detail: 'Share your preferred star design and occasion for a custom product discussion.'
+  }
+];
+
 const WEIGHTS = {
   Gram: ['1 g', '2.5 g', '5 g', '10 g', '20 g', '50 g', '100 g', 'Custom'],
   Ounce: ['1/10 oz', '1/4 oz', '1/2 oz', '1 oz', 'Custom'],
   Tola: ['1 tola', '2 tola', '5 tola', '10 tola', 'Custom']
 };
-
-const SHAPES = [
-  { id: 'heart', label: 'Heart' },
-  { id: 'oval', label: 'Oval' },
-  { id: 'plaque', label: 'Plaque' },
-  { id: 'rectangular', label: 'Rectangular' },
-  { id: 'round', label: 'Round' },
-  { id: 'star', label: 'Star' }
-];
 
 function ShapePreview({ shape, metal = 'Gold' }) {
   const classes = 'byo-shape-preview' + (metal === 'Silver' ? ' silver' : '');
@@ -32,179 +62,164 @@ function ShapePreview({ shape, metal = 'Gold' }) {
   );
 }
 
-export default function BuildYourOwn({ go, scrollToId }) {
+function ShapeCard({ shape, onView }) {
+  return (
+    <article className="byo-product-card">
+      <button className="byo-product-art" onClick={() => onView(shape.id)} aria-label={'View details: ' + shape.label}>
+        <span className="byo-art-label">DESIGN CONCEPT</span>
+        <ShapePreview shape={shape.id} />
+        <span className="byo-art-caption">Illustrative shape only</span>
+      </button>
+      <div className="byo-product-copy">
+        <span className="byo-product-type">Custom bullion design</span>
+        <h3 className="h3">{shape.label}</h3>
+        <p>{shape.blurb}</p>
+        <button className="link-btn" onClick={() => onView(shape.id)}>View details {I.arrow}</button>
+      </div>
+    </article>
+  );
+}
+
+function ShapeDetails({ shape, go, onViewShape }) {
   const [metal, setMetal] = useState('Gold');
   const [format, setFormat] = useState('Bar');
-  const [shape, setShape] = useState('rectangular');
   const [unit, setUnit] = useState('Gram');
-  const [weight, setWeight] = useState(WEIGHTS.Gram[3]);
+  const [weight, setWeight] = useState('10 g');
   const [customWeight, setCustomWeight] = useState('');
   const [quantity, setQuantity] = useState('1');
-  const [branding, setBranding] = useState('Not sure yet');
-  const [details, setDetails] = useState('');
-
   const invalidQuantity = !/^\d+$/.test(quantity) || Number(quantity) < 1;
+  const requestedWeight = weight === 'Custom' ? customWeight.trim() || 'Custom weight' : weight;
+
   const changeUnit = (nextUnit) => {
     setUnit(nextUnit);
     setWeight(WEIGHTS[nextUnit][0]);
     setCustomWeight('');
   };
 
-  const requestedWeight = weight === 'Custom' ? (customWeight.trim() || 'Custom') : weight;
-  const startRequest = () => {
+  const enquire = () => {
     const message = [
-      'I would like to discuss a custom precious-metals product.',
-      `Metal: ${metal}`,
-      `Format: ${format}`,
-      `Shape: ${SHAPES.find((option) => option.id === shape)?.label || shape}`,
+      `I would like to enquire about the ${shape.label} design.`,
+      `Shape: ${shape.label}`,
+      `Metal preference: ${metal}`,
+      `Format preference: ${format}`,
       `Requested weight: ${requestedWeight}`,
-      `Quantity: ${quantity || 'To be confirmed'}`,
-      `Branding preference: ${branding}`,
-      details.trim() ? `Additional details: ${details.trim()}` : ''
-    ].filter(Boolean).join('\n');
+      `Quantity: ${quantity}`,
+      'Design and specifications are indicative and subject to review.'
+    ].join('\n');
     go('contact', { interest: 'Custom Product Request', message });
   };
+
+  return (
+    <>
+      <section className="section byo-detail-section">
+        <div className="wrap">
+          <button className="link-btn byo-back" onClick={() => go('build-your-own')}>← All custom designs</button>
+          <div className="byo-detail-grid">
+            <div className="byo-detail-visual">
+              <span className="byo-art-label">DESIGN CONCEPT</span>
+              <ShapePreview shape={shape.id} metal={metal} />
+              <span className="byo-art-caption">Illustrative shape only · not a product photograph</span>
+            </div>
+            <div className="byo-detail-info">
+              <Tag>Custom design detail</Tag>
+              <h1 className="h1">{shape.label}</h1>
+              <p className="byo-detail-lead">{shape.detail}</p>
+              <p className="byo-detail-copy">Choose your preferences below and send an enquiry. Final metal, format, weight, availability and production feasibility will be confirmed by our team.</p>
+
+              <div className="byo-detail-options">
+                <fieldset className="byo-option">
+                  <legend>Metal preference</legend>
+                  <div className="byo-segment">
+                    {['Gold', 'Silver'].map((option) => (
+                      <button type="button" className={metal === option ? 'selected' : ''} aria-pressed={metal === option} key={option} onClick={() => setMetal(option)}>{option}</button>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset className="byo-option">
+                  <legend>Format preference</legend>
+                  <div className="byo-segment">
+                    {['Bar', 'Coin'].map((option) => (
+                      <button type="button" className={format === option ? 'selected' : ''} aria-pressed={format === option} key={option} onClick={() => setFormat(option)}>{option}</button>
+                    ))}
+                  </div>
+                </fieldset>
+                <div className="byo-option byo-weight-option">
+                  <span className="byo-option-label">Requested weight</span>
+                  <div className="byo-units" role="group" aria-label="Weight unit">
+                    {Object.keys(WEIGHTS).map((option) => (
+                      <button type="button" className={unit === option ? 'selected' : ''} aria-pressed={unit === option} key={option} onClick={() => changeUnit(option)}>{option}</button>
+                    ))}
+                  </div>
+                  <select aria-label="Requested weight" value={weight} onChange={(event) => setWeight(event.target.value)}>
+                    {WEIGHTS[unit].map((option) => <option key={option} value={option}>{option}</option>)}
+                  </select>
+                  {weight === 'Custom' && (
+                    <input className="byo-custom-weight" aria-label="Describe custom weight" value={customWeight} onChange={(event) => setCustomWeight(event.target.value)} placeholder="e.g. 250 g" />
+                  )}
+                </div>
+                <label className="byo-option">
+                  <span className="byo-option-label">Requested quantity</span>
+                  <input className="byo-quantity-input" type="number" min="1" step="1" aria-invalid={invalidQuantity} value={quantity} onChange={(event) => setQuantity(event.target.value)} />
+                </label>
+              </div>
+
+              <dl className="byo-detail-spec">
+                <div><dt>Design</dt><dd>{shape.label}</dd></div>
+                <div><dt>Availability</dt><dd>Enquiry only</dd></div>
+              </dl>
+              <p className="byo-detail-disclaimer">Concept illustration only. This page is not a product offer; final specifications and availability are subject to confirmation.</p>
+              <button className="btn btn-gold byo-enquire-btn" disabled={invalidQuantity} onClick={enquire}>{I.spark}Enquire about this design</button>
+              {invalidQuantity && <p className="byo-validation" role="alert">Enter a whole-number quantity of at least one.</p>}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section byo-related-section">
+        <div className="wrap">
+          <div className="section-head reveal">
+            <Tag>Explore more</Tag>
+            <h2 className="h2">Related custom designs</h2>
+          </div>
+          <div className="byo-related-grid">
+            {CUSTOM_SHAPES.filter((item) => item.id !== shape.id).slice(0, 3).map((item) => (
+              <ShapeCard key={item.id} shape={item} onView={onViewShape} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default function BuildYourOwn({ go, scrollToId, customShapeId, onViewCustomShape }) {
+  const shape = CUSTOM_SHAPES.find((item) => item.id === customShapeId);
+  if (shape) return <ShapeDetails shape={shape} go={go} onViewShape={onViewCustomShape} />;
 
   return (
     <>
       <PageHero
         page="build-your-own"
         tag="Custom bullion"
-        title="Make a bar or coin your own"
-        text="Choose a metal, format, shape and requested weight. Share your idea with our team, and we’ll confirm what can be made."
+        title="Build your bars & coins"
+        text="Explore custom shape concepts, open a design detail and send your preferences to our team for review."
       >
         <div className="hero-actions">
-          <button className="btn btn-gold" onClick={() => scrollToId('build-configurator')}>{I.spark}Start your design request</button>
+          <button className="btn btn-gold" onClick={() => scrollToId('shape-catalogue')}>{I.spark}Explore shapes</button>
         </div>
       </PageHero>
 
-      <section className="section byo-section" id="build-configurator">
+      <section className="section byo-catalogue-section" id="shape-catalogue">
         <div className="wrap">
           <div className="section-head reveal">
-            <Tag>Build your own bars &amp; coins</Tag>
-            <h2 className="h2">Start with the details that matter</h2>
-            <p className="lead">This configurator prepares an enquiry only. Design, materials, weight, availability and production are subject to review and quotation.</p>
+            <Tag>Custom shapes</Tag>
+            <h2 className="h2">Choose a design to explore</h2>
+            <p className="lead">Select a shape to view its details and prepare an enquiry. Shape previews are illustrative concepts, not confirmed products.</p>
           </div>
-
-          <div className="byo-layout">
-            <div className="byo-form reveal">
-              <fieldset className="byo-fieldset">
-                <legend><span>01</span> Choose a metal</legend>
-                <div className="byo-segment">
-                  {['Gold', 'Silver'].map((option) => (
-                    <button type="button" className={metal === option ? 'selected' : ''} aria-pressed={metal === option} key={option} onClick={() => setMetal(option)}>{option}</button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="byo-fieldset">
-                <legend><span>02</span> Choose a format</legend>
-                <div className="byo-segment">
-                  {['Bar', 'Coin'].map((option) => (
-                    <button type="button" className={format === option ? 'selected' : ''} aria-pressed={format === option} key={option} onClick={() => setFormat(option)}>{option}</button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="byo-fieldset">
-                <legend><span>03</span> Select a shape</legend>
-                <div className="byo-shape-grid">
-                  {SHAPES.map((option) => (
-                    <button type="button" className={'byo-shape-card' + (shape === option.id ? ' selected' : '')} aria-pressed={shape === option.id} key={option.id} onClick={() => setShape(option.id)}>
-                      <ShapePreview shape={option.id} metal={metal} />
-                      <span>{option.label}</span>
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-
-              <fieldset className="byo-fieldset">
-                <legend><span>04</span> Set a requested weight</legend>
-                <div className="byo-units" role="group" aria-label="Weight unit">
-                  {Object.keys(WEIGHTS).map((option) => (
-                    <button type="button" className={unit === option ? 'selected' : ''} aria-pressed={unit === option} key={option} onClick={() => changeUnit(option)}>{option}</button>
-                  ))}
-                </div>
-                <div className="byo-input-row">
-                  <label className="field">
-                    <span>Weight</span>
-                    <select value={weight} onChange={(event) => setWeight(event.target.value)}>
-                      {WEIGHTS[unit].map((option) => <option key={option} value={option}>{option}</option>)}
-                    </select>
-                  </label>
-                  {weight === 'Custom' && (
-                    <label className="field">
-                      <span>Describe the weight</span>
-                      <input value={customWeight} onChange={(event) => setCustomWeight(event.target.value)} placeholder="e.g. 250 g" />
-                    </label>
-                  )}
-                  <label className="field byo-quantity">
-                    <span>Quantity</span>
-                    <input type="number" min="1" step="1" value={quantity} aria-invalid={invalidQuantity} onChange={(event) => setQuantity(event.target.value)} />
-                  </label>
-                </div>
-              </fieldset>
-
-              <fieldset className="byo-fieldset">
-                <legend><span>05</span> Branding preference</legend>
-                <label className="field">
-                  <span>Choose an option to discuss</span>
-                  <select value={branding} onChange={(event) => setBranding(event.target.value)}>
-                    <option>Not sure yet</option>
-                    <option>No additional branding</option>
-                    <option>Private-label design</option>
-                    <option>Custom inscription</option>
-                  </select>
-                </label>
-              </fieldset>
-
-              <label className="field byo-notes">
-                <span>Design notes <small>(optional)</small></span>
-                <textarea value={details} onChange={(event) => setDetails(event.target.value)} placeholder="Share a design idea, occasion or packaging preference…" />
-              </label>
-            </div>
-
-            <aside className="byo-summary reveal" aria-live="polite">
-              <div className="byo-summary-preview">
-                <span className="byo-summary-kicker">DESIGN PREVIEW</span>
-                <ShapePreview shape={shape} metal={metal} />
-                <span className="byo-preview-caption">Illustrative shape only</span>
-              </div>
-              <div className="byo-summary-body">
-                <Tag>Your request</Tag>
-                <h3 className="h3">{metal} {format} · {SHAPES.find((option) => option.id === shape)?.label}</h3>
-                <dl>
-                  <div><dt>Metal</dt><dd>{metal}</dd></div>
-                  <div><dt>Format</dt><dd>{format}</dd></div>
-                  <div><dt>Requested weight</dt><dd>{requestedWeight}</dd></div>
-                  <div><dt>Quantity</dt><dd>{quantity || 'To be confirmed'}</dd></div>
-                </dl>
-                <p className="byo-disclaimer">Illustrations and selections are indicative, not a confirmed product offer. Our team will review feasibility, specifications and availability with you.</p>
-                <button className="btn btn-gold" disabled={invalidQuantity} onClick={startRequest}>{I.spark}Request a design &amp; quote</button>
-                {invalidQuantity && <p className="byo-validation" role="alert">Enter a whole-number quantity of at least one.</p>}
-              </div>
-            </aside>
+          <div className="byo-catalog-grid">
+            {CUSTOM_SHAPES.map((item) => <ShapeCard key={item.id} shape={item} onView={onViewCustomShape} />)}
           </div>
-        </div>
-      </section>
-
-      <section className="section byo-process">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <Tag>What happens next</Tag>
-            <h2 className="h2">From idea to a reviewed enquiry</h2>
-          </div>
-          <div className="byo-next-steps">
-            {[
-              ['01', 'Share your brief', 'Send your selected metal, format, shape, weight and design notes.'],
-              ['02', 'Review feasibility', 'Our team will discuss specifications, production options and any required information.'],
-              ['03', 'Receive a quotation', 'Pricing, timing and availability are confirmed after review.']
-            ].map(([number, title, text]) => (
-              <article className="byo-next-step reveal" key={number}>
-                <span>{number}</span><h3 className="h3">{title}</h3><p>{text}</p>
-              </article>
-            ))}
-          </div>
+          <p className="byo-catalogue-note">Metal, format, weight, production feasibility and availability are reviewed with our team before quotation.</p>
         </div>
       </section>
     </>

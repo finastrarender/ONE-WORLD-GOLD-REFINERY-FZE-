@@ -15,15 +15,16 @@ import Policies from './pages/Policies.jsx';
 import Contact from './pages/Contact.jsx';
 import AccountOpening from './pages/AccountOpening.jsx';
 import Brand from './pages/Brand.jsx';
-import BuildYourOwn from './pages/BuildYourOwn.jsx';
+import BuildYourOwn, { CUSTOM_SHAPES } from './pages/BuildYourOwn.jsx';
 
 const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, 'build-your-own': BuildYourOwn, accreditations: Accreditations, policies: Policies, 'account-opening': AccountOpening, brand: Brand, contact: Contact };
 
 function readRoute() {
-  const [requestedPage, requestedProductId] = window.location.hash.replace('#', '').split('/');
+  const [requestedPage, requestedDetailId] = window.location.hash.replace('#', '').split('/');
   const page = PAGES.some((p) => p.id === requestedPage) ? requestedPage : 'home';
-  const productId = page === 'products' && PRODUCTS.some((p) => p.id === requestedProductId) ? requestedProductId : null;
-  return { page, productId };
+  const productId = page === 'products' && PRODUCTS.some((p) => p.id === requestedDetailId) ? requestedDetailId : null;
+  const customShapeId = page === 'build-your-own' && CUSTOM_SHAPES.some((shape) => shape.id === requestedDetailId) ? requestedDetailId : null;
+  return { page, productId, customShapeId };
 }
 
 function loadQuote() {
@@ -32,10 +33,18 @@ function loadQuote() {
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  const { page, productId } = route;
+  const { page, productId, customShapeId } = route;
   const [preset, setPreset] = useState(null);
   const [quote, setQuote] = useState(loadQuote);
-  useEffect(() => { const f = () => { setPreset(null); setRoute(readRoute()); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+  useEffect(() => {
+    const handleLocationChange = () => { setPreset(null); setRoute(readRoute()); };
+    window.addEventListener('hashchange', handleLocationChange);
+    window.addEventListener('popstate', handleLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', handleLocationChange);
+      window.removeEventListener('popstate', handleLocationChange);
+    };
+  }, []);
   useEffect(() => { try { window.localStorage.setItem('owgr-quote', JSON.stringify(quote)); } catch (e) {} }, [quote]);
 
   const lenisRef = useRef(null);
@@ -55,7 +64,14 @@ export default function App() {
   const go = (id, opts) => {
     try { window.history.pushState(null, '', '#' + id); } catch (e) {}
     setPreset(opts || null);
-    setRoute({ page: id, productId: null });
+    setRoute({ page: id, productId: null, customShapeId: null });
+    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  };
+  const openCustomShape = (shapeId) => {
+    window.history.pushState(null, '', '#build-your-own/' + encodeURIComponent(shapeId));
+    setPreset(null);
+    setRoute({ page: 'build-your-own', productId: null, customShapeId: shapeId });
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -84,8 +100,8 @@ export default function App() {
   return (
     <>
       <Navbar page={page} go={go} />
-      <main key={page + JSON.stringify(preset) + productId}>
-        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} onViewProduct={openProduct} onBack={() => go('products')} />
+      <main key={page + JSON.stringify(preset) + productId + customShapeId}>
+        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} onViewProduct={openProduct} onViewCustomShape={openCustomShape} customShapeId={customShapeId} onBack={() => go('products')} />
       </main>
       {quote.length > 0 && page !== 'contact' && (
         <div className="quote-bar" role="status">
