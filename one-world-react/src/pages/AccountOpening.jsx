@@ -42,9 +42,9 @@ const ACCOUNT_CHECKLIST = [
 ];
 
 const ACCOUNT_DOCUMENTS = [
-  { n: '08', title: 'Account opening form', document: 'Account Opening Form', file: 'documents/gerrha-account-opening-form.pdf' },
-  { n: '09', title: 'Supply chain questionnaire', document: 'Supply Chain Questionnaire', file: 'documents/gerrha-supply-chain-questionnaire.pdf' },
-  { n: '10', title: 'AML-CFT questionnaire', document: 'AML-CFT Questionnaire', file: 'documents/gerrha-aml-cft-questionnaire.pdf' }
+  { id: 'account-opening', title: 'Account Opening Form' },
+  { id: 'supply-chain', title: 'Supply Chain Questionnaire' },
+  { id: 'aml-cft', title: 'AML-CFT Questionnaire' }
 ];
 
 export default function AccountOpening({ go, scrollToId }) {
@@ -167,7 +167,7 @@ export default function AccountOpening({ go, scrollToId }) {
                   <h3 className="h3">{item.title}</h3>
                   <p>PDF document · Opens in a new tab</p>
                 </div>
-                <a className="btn btn-gold" href={item.file} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.document} PDF`}>Open {item.document} {I.arrow}</a>
+                <button className="btn btn-gold" onClick={() => go('forms', { formId: item.id })} aria-label={`Open ${item.title} form`}>Open {item.title} {I.arrow}</button>
               </article>
             ))}
           </div>

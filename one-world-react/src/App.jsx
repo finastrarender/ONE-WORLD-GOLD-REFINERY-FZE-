@@ -17,16 +17,18 @@ import Contact from './pages/Contact.jsx';
 import AccountOpening from './pages/AccountOpening.jsx';
 import Brand from './pages/Brand.jsx';
 import BuildYourOwn, { CUSTOM_SHAPES } from './pages/BuildYourOwn.jsx';
+import ApplicationForms from './pages/ApplicationForms.jsx';
 
 const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, 'build-your-own': BuildYourOwn, accreditations: Accreditations, policies: Policies, 'account-opening': AccountOpening, brand: Brand, contact: Contact };
 
 function readRoute() {
   const [requestedPage, requestedDetailId] = window.location.hash.replace('#', '').split('/');
+  if (requestedPage === 'forms') return { page: 'forms', productId: null, customShapeId: null, serviceId: null, formId: requestedDetailId };
   const page = PAGES.some((p) => p.id === requestedPage) ? requestedPage : 'home';
   const productId = page === 'products' && PRODUCTS.some((p) => p.id === requestedDetailId) ? requestedDetailId : null;
   const customShapeId = page === 'build-your-own' && CUSTOM_SHAPES.some((shape) => shape.id === requestedDetailId) ? requestedDetailId : null;
   const serviceId = page === 'activities' && SERVICES.some((service) => service.id === requestedDetailId) ? requestedDetailId : null;
-  return { page, productId, customShapeId, serviceId };
+  return { page, productId, customShapeId, serviceId, formId: null };
 }
 
 function loadQuote() {
@@ -35,7 +37,7 @@ function loadQuote() {
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  const { page, productId, customShapeId, serviceId } = route;
+  const { page, productId, customShapeId, serviceId, formId } = route;
   const [preset, setPreset] = useState(null);
   const [quote, setQuote] = useState(loadQuote);
   useEffect(() => {
@@ -64,11 +66,12 @@ export default function App() {
 
   /* go('products', { category: 'cast' }) — switch page, optionally with a preset (filter, enquiry type) */
   const go = (id, opts) => {
-    try { window.history.pushState(null, '', '#' + id); } catch (e) {}
+    const routeHash = id === 'forms' ? '#forms/' + encodeURIComponent(opts?.formId || 'account-opening') : '#' + id;
+    try { window.history.pushState(null, '', routeHash); } catch (e) {}
     setPreset(opts || null);
     const serviceId = id === 'activities' && opts && opts.serviceId ? opts.serviceId : null;
     if (serviceId) window.history.replaceState(null, '', '#activities/' + encodeURIComponent(serviceId));
-    setRoute({ page: id, productId: null, customShapeId: null, serviceId });
+    setRoute({ page: id, productId: null, customShapeId: null, serviceId, formId: id === 'forms' ? (opts?.formId || 'account-opening') : null });
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -99,14 +102,14 @@ export default function App() {
   useEffect(() => { if (lenisRef.current) requestAnimationFrame(() => lenisRef.current && lenisRef.current.resize()); }, [page]);
   useReveal();
 
-  const View = productId ? ProductDetails : serviceId ? ServiceDetails : VIEWS[page] || Home;
+  const View = productId ? ProductDetails : serviceId ? ServiceDetails : page === 'forms' ? ApplicationForms : VIEWS[page] || Home;
   const selectedProduct = productId ? PRODUCTS.find((p) => p.id === productId) : null;
   const selectedService = serviceId ? SERVICES.find((service) => service.id === serviceId) : null;
   return (
     <>
       <Navbar page={page} go={go} />
-      <main key={page + JSON.stringify(preset) + productId + customShapeId + serviceId}>
-        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} service={selectedService} onViewProduct={openProduct} onViewCustomShape={openCustomShape} customShapeId={customShapeId} onBack={() => go('products')} />
+      <main key={page + JSON.stringify(preset) + productId + customShapeId + serviceId + formId}>
+        <View go={go} formId={formId} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} service={selectedService} onViewProduct={openProduct} onViewCustomShape={openCustomShape} customShapeId={customShapeId} onBack={() => go('products')} />
       </main>
       {quote.length > 0 && page !== 'contact' && (
         <div className="quote-bar" role="status">
