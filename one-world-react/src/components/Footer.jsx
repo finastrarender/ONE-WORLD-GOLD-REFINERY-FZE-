@@ -46,7 +46,6 @@ export default function Footer({ page, go }) {
           <div className="foot-col">
             <h4>Contact</h4>
             <span>info@oneworldgoldrefinary.com</span>
-            <span>[Contact number]</span>
             <span>UAE</span>
             <span>United Arab Emirates</span>
           </div>

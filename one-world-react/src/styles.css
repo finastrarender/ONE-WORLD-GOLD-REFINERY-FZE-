@@ -246,7 +246,7 @@ img{max-width:100%;display:block}
 .brand-story-copy .h2{margin-top:22px}
 .brand-story-copy>p:not(.lead){max-width:560px;margin:20px 0 0;color:var(--muted)}
 .brand-photo-figure{margin:0;overflow:hidden;border:1px solid rgba(245,197,24,.2);border-radius:20px;background:#eee9dc}
-.brand-photo-figure:has(.gerrha-logo-image){background:#08243a;aspect-ratio:1.82}
+.brand-photo-figure:has(.gerrha-logo-image){background:#08243a;aspect-ratio:1.83;border-color:transparent}
 .brand-photo-figure .gerrha-logo-image{display:block;width:100%;height:100%;object-fit:cover}
 .gerrha-family-points{font-size:12px!important;color:#b9a36c!important}
 .brand-photo-figure img{display:block;width:100%;height:330px;object-fit:cover}
