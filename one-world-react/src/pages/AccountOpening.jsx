@@ -163,7 +163,6 @@ export default function AccountOpening({ go, scrollToId }) {
           <div className="opening-documents-list">
             {ACCOUNT_DOCUMENTS.map((item) => (
               <article className="opening-document reveal" key={item.n}>
-                <span className="opening-document-number">{item.n}</span>
                 <div className="opening-document-copy">
                   <h3 className="h3">{item.title}</h3>
                   <p>PDF document · Opens in a new tab</p>
