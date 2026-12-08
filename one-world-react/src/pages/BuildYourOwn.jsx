@@ -123,7 +123,6 @@ function ShapeDetails({ shape, go, onViewShape }) {
           <div className="byo-detail-grid">
             <div className="byo-detail-visual">
               <ShapePreview shape={shape} metal={metal} />
-              <span className="byo-art-caption">Illustrative shape only · not a product photograph</span>
             </div>
             <div className="byo-detail-info">
               <Tag>Custom design detail</Tag>
