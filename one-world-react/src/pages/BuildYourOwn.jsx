@@ -28,12 +28,14 @@ export const CUSTOM_SHAPES = [
   {
     id: 'rectangular',
     label: 'Rectangular Shape',
+    image: '/images/products/cast-gold-1kg.jpg',
     blurb: 'A classic rectangular form for a custom bar design enquiry.',
     detail: 'Use the familiar rectangular profile as the starting point for a bespoke bar enquiry.'
   },
   {
     id: 'round',
     label: 'Round Shape',
+    image: '/images/products/commemorative-gold-coin-3d.jpg',
     blurb: 'A round design concept for custom coin or medallion enquiries.',
     detail: 'A round profile can be discussed as a starting point for a custom coin or medallion.'
   },
@@ -53,7 +55,7 @@ const WEIGHTS = {
 };
 
 function ShapePreview({ shape, metal = 'Gold' }) {
-  if (shape.image) return <img className="byo-shape-image" src={shape.image} alt={shape.label + ' custom gold design concept'} />;
+  if (shape.image) return <img className={'byo-shape-image' + (shape.id === 'rectangular' ? ' contain' : '')} src={shape.image} alt={shape.label + ' custom gold design concept'} />;
   const classes = 'byo-shape-preview' + (metal === 'Silver' ? ' silver' : '');
   return (
     <svg className={classes} viewBox="0 0 120 86" aria-hidden="true">
