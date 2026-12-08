@@ -13,6 +13,7 @@ export const BANNER_VIDEOS = {
   brand: 'videos/about-hero.mp4',
   products: 'hero-gold.mp4',
   collections: 'videos/activities-hero.mp4',
+  'build-your-own': 'videos/activities-hero.mp4',
   accreditations: 'videos/about-hero.mp4',
   policies: 'videos/contact-hero.mp4'
 };
@@ -26,6 +27,7 @@ export const BANNER_POSTERS = { // still images shown while each video loads
   brand: 'videos/about-hero-poster.jpg',
   products: 'hero-gold-poster.jpg',
   collections: 'videos/activities-hero-poster.jpg',
+  'build-your-own': 'videos/activities-hero-poster.jpg',
   accreditations: 'videos/about-hero-poster.jpg',
   policies: 'videos/contact-hero-poster.jpg'
 };
@@ -67,6 +69,7 @@ export const PAGES = [
   { id: 'activities', label: 'Activities' },
   { id: 'products', label: 'All Products' },
   { id: 'collections', label: 'Collections' },
+  { id: 'build-your-own', label: 'Build Your Bars & Coins' },
   { id: 'accreditations', label: 'Accreditations & Standards' },
   { id: 'policies', label: 'Policies & Governance' },
   { id: 'account-opening', label: 'Account Opening' },
@@ -82,7 +85,8 @@ export const MENU = [
   { id: 'brand', label: 'Our Brand' },
   { label: 'Products', children: [
     { id: 'products', label: 'All Products', d: 'Bullion, granules and precious metals' },
-    { id: 'collections', label: 'Collections', d: 'Minted, cast, special editions and custom' }
+    { id: 'collections', label: 'Collections', d: 'Minted, cast, special editions and custom' },
+    { id: 'build-your-own', label: 'Build Your Bars & Coins', d: 'Create a custom product enquiry' }
   ] },
   { label: 'Compliance', children: [
     { id: 'accreditations', label: 'Accreditations & Standards', d: 'Quality, certifications and compliance' },

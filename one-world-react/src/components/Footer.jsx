@@ -31,6 +31,7 @@ export default function Footer({ page, go }) {
             <h4>Products</h4>
             <Link to="products" go={go} className={page === 'products' ? 'active' : ''}>All Products</Link>
             <Link to="collections" go={go} className={page === 'collections' ? 'active' : ''}>Collections</Link>
+            <Link to="build-your-own" go={go} className={page === 'build-your-own' ? 'active' : ''}>Build Your Bars &amp; Coins</Link>
             <Link to="products" go={(id) => go(id, { category: 'investment' })}>Investment Bullion</Link>
             <Link to="products" go={(id) => go(id, { category: 'cast' })}>Cast Bars</Link>
             <Link to="products" go={(id) => go(id, { category: 'custom' })}>Custom Products</Link>

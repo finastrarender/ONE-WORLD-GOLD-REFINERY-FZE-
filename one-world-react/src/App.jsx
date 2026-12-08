@@ -15,8 +15,9 @@ import Policies from './pages/Policies.jsx';
 import Contact from './pages/Contact.jsx';
 import AccountOpening from './pages/AccountOpening.jsx';
 import Brand from './pages/Brand.jsx';
+import BuildYourOwn from './pages/BuildYourOwn.jsx';
 
-const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, accreditations: Accreditations, policies: Policies, 'account-opening': AccountOpening, brand: Brand, contact: Contact };
+const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, 'build-your-own': BuildYourOwn, accreditations: Accreditations, policies: Policies, 'account-opening': AccountOpening, brand: Brand, contact: Contact };
 
 function readRoute() {
   const [requestedPage, requestedProductId] = window.location.hash.replace('#', '').split('/');
