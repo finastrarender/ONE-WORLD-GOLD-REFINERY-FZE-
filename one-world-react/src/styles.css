@@ -122,6 +122,12 @@ img{max-width:100%;display:block}
 .activity-service .h3{margin-top:auto;padding-top:38px}
 .activity-service p{min-height:66px}
 .activity-service-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--gold2);font-size:13px}
+.service-detail-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:stretch}
+.service-detail-card{padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.service-detail-card .list{margin:28px 0}
+.service-detail-note{margin:0 0 24px;color:var(--muted);font-size:13px;line-height:1.7}
+.service-detail-image{position:relative;min-height:460px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.service-back-wrap{margin-top:24px}
 
 /* big activity cards */
 .acard{position:relative;overflow:hidden;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-height:520px}
@@ -376,10 +382,11 @@ img{max-width:100%;display:block}
   .menu-btn{display:block}
   .navbar-inner{width:100%;justify-content:space-between}
   .grid3{grid-template-columns:1fr 1fr}
-  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-resource-grid,.opening-checklist-grid,.brand-story-grid,.byo-detail-grid{grid-template-columns:1fr}
+  .grid2,.how,.two-col,.detail,.contact-grid,.footer-top,.footer-mid,.opening-layout,.opening-resource-grid,.opening-checklist-grid,.brand-story-grid,.byo-detail-grid,.service-detail-layout{grid-template-columns:1fr}
   .sticky-card{position:relative;top:0}
   .opening-intro{position:relative;top:0}
   .byo-detail-visual{min-height:360px}
+  .service-detail-image{min-height:320px}
   .byo-detail-visual .byo-shape-image{height:250px}
   .byo-catalog-grid,.byo-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .opening-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}

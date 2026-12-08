@@ -7,7 +7,8 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
-import Activities from './pages/Activities.jsx';
+import Activities, { ServiceDetails } from './pages/Activities.jsx';
+import { SERVICES } from './services.jsx';
 import Products, { ProductDetails } from './pages/Products.jsx';
 import Collections from './pages/Collections.jsx';
 import Accreditations from './pages/Accreditations.jsx';
@@ -24,7 +25,8 @@ function readRoute() {
   const page = PAGES.some((p) => p.id === requestedPage) ? requestedPage : 'home';
   const productId = page === 'products' && PRODUCTS.some((p) => p.id === requestedDetailId) ? requestedDetailId : null;
   const customShapeId = page === 'build-your-own' && CUSTOM_SHAPES.some((shape) => shape.id === requestedDetailId) ? requestedDetailId : null;
-  return { page, productId, customShapeId };
+  const serviceId = page === 'activities' && SERVICES.some((service) => service.id === requestedDetailId) ? requestedDetailId : null;
+  return { page, productId, customShapeId, serviceId };
 }
 
 function loadQuote() {
@@ -33,7 +35,7 @@ function loadQuote() {
 
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  const { page, productId, customShapeId } = route;
+  const { page, productId, customShapeId, serviceId } = route;
   const [preset, setPreset] = useState(null);
   const [quote, setQuote] = useState(loadQuote);
   useEffect(() => {
@@ -64,7 +66,9 @@ export default function App() {
   const go = (id, opts) => {
     try { window.history.pushState(null, '', '#' + id); } catch (e) {}
     setPreset(opts || null);
-    setRoute({ page: id, productId: null, customShapeId: null });
+    const serviceId = id === 'activities' && opts && opts.serviceId ? opts.serviceId : null;
+    if (serviceId) window.history.replaceState(null, '', '#activities/' + encodeURIComponent(serviceId));
+    setRoute({ page: id, productId: null, customShapeId: null, serviceId });
     if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true, force: true });
     else window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -95,13 +99,14 @@ export default function App() {
   useEffect(() => { if (lenisRef.current) requestAnimationFrame(() => lenisRef.current && lenisRef.current.resize()); }, [page]);
   useReveal();
 
-  const View = productId ? ProductDetails : VIEWS[page] || Home;
+  const View = productId ? ProductDetails : serviceId ? ServiceDetails : VIEWS[page] || Home;
   const selectedProduct = productId ? PRODUCTS.find((p) => p.id === productId) : null;
+  const selectedService = serviceId ? SERVICES.find((service) => service.id === serviceId) : null;
   return (
     <>
       <Navbar page={page} go={go} />
-      <main key={page + JSON.stringify(preset) + productId + customShapeId}>
-        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} onViewProduct={openProduct} onViewCustomShape={openCustomShape} customShapeId={customShapeId} onBack={() => go('products')} />
+      <main key={page + JSON.stringify(preset) + productId + customShapeId + serviceId}>
+        <View go={go} preset={preset} quote={quote} toggleQuote={toggleQuote} setQuote={setQuote} scrollToId={scrollToId} product={selectedProduct} service={selectedService} onViewProduct={openProduct} onViewCustomShape={openCustomShape} customShapeId={customShapeId} onBack={() => go('products')} />
       </main>
       {quote.length > 0 && page !== 'contact' && (
         <div className="quote-bar" role="status">

@@ -6,17 +6,30 @@ import PageHero from '../components/PageHero.jsx';
 import PrinciplesGrid from '../components/PrinciplesGrid.jsx';
 import FAQ from '../components/FAQ.jsx';
 import CTA from '../components/CTA.jsx';
+import { SERVICES } from '../services.jsx';
+
+export function ServiceDetails({ service, go }) {
+  return <>
+    <PageHero page="activities" tag="Our services" title={service.name} text={service.text} />
+    <section className="section" style={{ paddingTop: 20 }}>
+      <div className="wrap service-detail-layout">
+        <div className="service-detail-card">
+          <Tag>{service.name}</Tag>
+          <h2 className="h2" style={{ marginTop: 18 }}>How we support your requirement</h2>
+          <p className="lead">Every engagement is discussed with our team so the material, specifications and appropriate workflow can be understood before proceeding.</p>
+          <div className="list">{service.points.map((point) => <div key={point}><span className="check">{I.check}</span>{point}</div>)}</div>
+          <p className="service-detail-note">Scope, feasibility, terms and availability are confirmed with our team for each enquiry.</p>
+          <button className="btn btn-gold" onClick={() => go('contact', { interest: service.interest, message: `I would like to enquire about ${service.name}.` })}>{I.spark}Enquire about {service.name}</button>
+        </div>
+        <div className="service-detail-image"><img className="photo" src={service.id === 'bullion-trading' ? 'images/activities-trading.jpg' : 'images/activities-refinery.jpg'} alt="Gold refinery and precious metals service" /></div>
+      </div>
+      <div className="wrap service-back-wrap"><button className="link-btn" onClick={() => go('activities')}>← All services</button></div>
+    </section>
+    <CTA go={go} />
+  </>;
+}
 
 export default function Activities({ go }) {
-  const services = [
-    { name: 'Refining', interest: 'Gold Refinery', text: 'Controlled processing of gold-bearing material, supported by technical assessment and quality verification.' },
-    { name: 'Assaying', interest: 'Assaying', text: 'Analytical assessment to help determine precious metal content and support informed transactions.' },
-    { name: 'Smelting', interest: 'Smelting', text: 'Specialist melting and material preparation as part of an agreed precious metals workflow.' },
-    { name: 'Bullion Trading', interest: 'Precious Metals Trading', text: 'Precious metals trading supported by counterparty engagement, due diligence and clear documentation.' },
-    { name: 'Minting Coins & Bars', interest: 'Minting Coins & Bars', text: 'Custom coin and bar concepts for business, investment and commemorative requirements.' },
-    { name: 'Precious Stones Separation', interest: 'Precious Stones Separation', text: 'Separation and handling discussions for materials containing precious metals and stones.' },
-    { name: 'Corporate Gifting', interest: 'Corporate Gifting', text: 'Bespoke precious metal gifting concepts for corporate milestones and occasions.' }
-  ];
   return (
     <>
       <PageHero page="activities" tag="Our activities" title="Expertise across the gold value chain" text="Our activities bring together the commercial movement of precious metals and the specialist discipline of gold refining." />
@@ -25,12 +38,12 @@ export default function Activities({ go }) {
         <div className="wrap">
           <div className="section-head reveal"><Tag>Services</Tag><h2 className="h2">Precious metals services</h2><p className="lead">Explore our services and contact our team to discuss your specific requirement.</p></div>
           <div className="grid3">
-            {services.map((service, index) => (
-              <button className="fcard reveal activity-service" type="button" key={service.name} style={{ textAlign: 'left', transitionDelay: index * 60 + 'ms' }} onClick={() => go('contact', { interest: service.interest, message: `I would like to enquire about ${service.name}.` })}>
+            {SERVICES.map((service, index) => (
+              <button className="fcard reveal activity-service" type="button" key={service.id} style={{ textAlign: 'left', transitionDelay: index * 60 + 'ms' }} onClick={() => go('activities', { serviceId: service.id })}>
                 <span className="activity-service-number">{String(index + 1).padStart(2, '0')}</span>
                 <h3 className="h3">{service.name}</h3>
                 <p>{service.text}</p>
-                <span className="activity-service-link">Enquire about this service {I.arrow}</span>
+                <span className="activity-service-link">View service details {I.arrow}</span>
               </button>
             ))}
           </div>
