@@ -23,6 +23,7 @@ export default function Footer({ page, go }) {
             <Link to="home" go={go} className={page === 'home' ? 'active' : ''}>Home</Link>
             <Link to="about" go={go} className={page === 'about' ? 'active' : ''}>About</Link>
             <Link to="activities" go={go} className={page === 'activities' ? 'active' : ''}>Activities</Link>
+            <Link to="account-opening" go={go} className={page === 'account-opening' ? 'active' : ''}>Account Opening</Link>
             <Link to="contact" go={go} className={page === 'contact' ? 'active' : ''}>Contact Us</Link>
           </div>
           <div className="foot-col">

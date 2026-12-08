@@ -9,6 +9,7 @@ export const BANNER_VIDEOS = {
   about: 'videos/about-hero.mp4',
   activities: 'videos/activities-hero.mp4',
   contact: 'videos/contact-hero.mp4',
+  'account-opening': 'videos/about-hero.mp4',
   products: 'hero-gold.mp4',
   collections: 'videos/activities-hero.mp4',
   accreditations: 'videos/about-hero.mp4',
@@ -20,6 +21,7 @@ export const BANNER_POSTERS = { // still images shown while each video loads
   about: 'videos/about-hero-poster.jpg',
   activities: 'videos/activities-hero-poster.jpg',
   contact: 'videos/contact-hero-poster.jpg',
+  'account-opening': 'videos/about-hero-poster.jpg',
   products: 'hero-gold-poster.jpg',
   collections: 'videos/activities-hero-poster.jpg',
   accreditations: 'videos/about-hero-poster.jpg',
@@ -50,6 +52,7 @@ export const I = {
   lock: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>,
   leaf: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M5 19c8 0 14-6 14-15C10 4 5 9 5 15v4zM5 19l7-7"/></svg>,
   users: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg>,
+  user: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>,
   globe: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>,
   award: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>,
   speak: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>
@@ -64,6 +67,7 @@ export const PAGES = [
   { id: 'collections', label: 'Collections' },
   { id: 'accreditations', label: 'Accreditations & Standards' },
   { id: 'policies', label: 'Policies & Governance' },
+  { id: 'account-opening', label: 'Account Opening' },
   { id: 'contact', label: 'Contact Us' }
 ];
 /* Main menu: plain links and dropdown groups */
@@ -71,6 +75,7 @@ export const MENU = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'activities', label: 'Activities' },
+  { id: 'account-opening', label: 'Account Opening' },
   { label: 'Products', children: [
     { id: 'products', label: 'All Products', d: 'Bullion, granules and precious metals' },
     { id: 'collections', label: 'Collections', d: 'Minted, cast, special editions and custom' }

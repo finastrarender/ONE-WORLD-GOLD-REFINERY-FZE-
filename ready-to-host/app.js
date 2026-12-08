@@ -80,6 +80,7 @@ const PAGES = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
     { id: 'activities', label: 'Activities' },
+    { id: 'account-opening', label: 'Account Opening' },
     { id: 'contact', label: 'Contact Us' }
 ];
 const PRINCIPLES = [
@@ -492,9 +493,9 @@ function Activities({ go }) {
         React.createElement(CTA, { go: go })));
 }
 /* ---------- CONTACT ---------- */
-function Contact() {
-    const opts = ['Precious Metals Trading', 'Gold Refinery', 'Business Partnership', 'General Enquiry'];
-    const [pick, setPick] = useState('Gold Refinery');
+function Contact({ preset }) {
+    const opts = ['Account Opening', 'Precious Metals Trading', 'Gold Refinery', 'Business Partnership', 'General Enquiry'];
+    const [pick, setPick] = useState((preset && preset.interest) || 'Gold Refinery');
     const [sent, setSent] = useState(false);
     return (React.createElement(React.Fragment, null,
         React.createElement(PageHero, { page: "contact", tag: "Contact us", title: "Let's build value together", text: "For precious metals trading enquiries, refining discussions and business partnerships, contact our team." }),
@@ -561,16 +562,71 @@ function Contact() {
                                 React.createElement("div", { className: "choices" }, opts.map((o) => React.createElement("button", { type: "button", key: o, className: 'choice' + (pick === o ? ' on' : ''), "aria-pressed": pick === o, onClick: () => setPick(o) }, o)))),
                             React.createElement("div", { className: "field full" },
                                 React.createElement("label", { htmlFor: "msg" }, "Message"),
-                                React.createElement("textarea", { id: "msg", required: true, placeholder: "Tell us briefly how we can assist\u2026" }))),
+                                React.createElement("textarea", { id: "msg", required: true, defaultValue: (preset && preset.message) || '', placeholder: "Tell us briefly how we can assist\u2026" }))),
                         React.createElement("button", { className: "btn btn-gold", type: "submit", style: { marginTop: 22 } },
                             I.spark,
                             "Send Enquiry")))))))));
+}
+function AccountOpening({ go }) {
+    const steps = [
+        ['01', 'Tell us about your business', 'Share your organisation type, location and the precious metals services you are interested in.'],
+        ['02', 'Complete due diligence', 'Our team will confirm the appropriate application and supporting documents for your profile.'],
+        ['03', 'Review & onboarding', 'Once the information is reviewed, we will discuss next steps before working together.']
+    ];
+    const profiles = [
+        ['Companies & institutions', 'For incorporated businesses, trading partners, suppliers and other organisations.', ['Company and ownership information', 'Authorised representatives', 'Business activity and expected relationship']],
+        ['Individual applicants', 'For individuals seeking to establish an eligible business relationship with our team.', ['Applicant and contact information', 'Identity and residency information', 'Purpose and expected activity']]
+    ];
+    const start = () => go('contact', {
+        interest: 'Account Opening',
+        message: 'I would like to enquire about opening an account. Please advise me of the applicable application forms and due diligence requirements.'
+    });
+    const stepCards = steps.map(([n, title, text]) => React.createElement("article", { className: "opening-step reveal", key: n },
+        React.createElement("span", { className: "opening-step-number" }, n),
+        React.createElement("h3", { className: "h3" }, title),
+        React.createElement("p", null, text)));
+    const profileCards = profiles.map(([title, text, details]) => React.createElement("article", { className: "opening-profile reveal", key: title },
+        React.createElement("span", { className: "icon-gold" }, I.users),
+        React.createElement("h3", { className: "h3" }, title),
+        React.createElement("p", null, text),
+        React.createElement("ul", null, details.map((detail) => React.createElement("li", { key: detail },
+            React.createElement("span", { className: "check" }, I.check),
+            detail)))));
+    return React.createElement(React.Fragment, null,
+        React.createElement(PageHero, { page: "account-opening", tag: "Client onboarding", title: "A clear first step towards working together", text: "Start an account-opening enquiry with One World Gold Refinery. Our team will guide you through the information and checks relevant to your business relationship." }),
+        React.createElement("section", { className: "section opening-section" },
+            React.createElement("div", { className: "wrap" },
+                React.createElement("div", { className: "section-head reveal" },
+                    React.createElement(Tag, null, "Getting started"),
+                    React.createElement("h2", { className: "h2" }, "A considered onboarding process"),
+                    React.createElement("p", { className: "lead" }, "We take a practical, risk-based approach and confirm the right next steps with you.")),
+                React.createElement("div", { className: "opening-steps" }, stepCards))),
+        React.createElement("section", { className: "section opening-section opening-requirements" },
+            React.createElement("div", { className: "wrap opening-layout" },
+                React.createElement("div", { className: "opening-intro reveal" },
+                    React.createElement(Tag, null, "Before you begin"),
+                    React.createElement("h2", { className: "h2", style: { marginTop: 18 } }, "Prepared for your profile"),
+                    React.createElement("p", { className: "lead" }, "The information requested depends on your applicant type, jurisdiction and the services involved. These examples are a guide, not a final document checklist."),
+                    React.createElement("div", { className: "opening-note" },
+                        React.createElement("span", { className: "icon-gold" }, I.shield),
+                        React.createElement("div", null,
+                            React.createElement("b", null, "Handled with care"),
+                            React.createElement("p", null, "Please share sensitive identity or company documents only through the secure channel confirmed by our team.")))),
+                React.createElement("div", { className: "opening-profiles" }, profileCards))),
+        React.createElement("section", { className: "opening-cta" },
+            React.createElement("div", { className: "wrap opening-cta-inner reveal" },
+                React.createElement("div", null,
+                    React.createElement(Tag, null, "Account opening enquiry"),
+                    React.createElement("h2", { className: "h2", style: { marginTop: 18 } }, "Let’s discuss the right next step."),
+                    React.createElement("p", { className: "lead" }, "Tell us a little about your requirements and our team can confirm the applicable onboarding process.")),
+                React.createElement("button", { className: "btn btn-gold", onClick: start }, I.spark, "Contact our team"))));
 }
 /* ---------- APP ---------- */
 function App() {
     const read = () => { const h = window.location.hash.replace('#', ''); return PAGES.some((p) => p.id === h) ? h : 'home'; };
     const [page, setPage] = useState(read);
-    useEffect(() => { const f = () => setPage(read()); window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
+    const [preset, setPreset] = useState(null);
+    useEffect(() => { const f = () => { setPreset(null); setPage(read()); }; window.addEventListener('hashchange', f); return () => window.removeEventListener('hashchange', f); }, []);
     const lenisRef = useRef(null);
     // Lenis smooth scroll — skipped if the script didn't load or the visitor prefers reduced motion
     useEffect(() => {
@@ -584,11 +640,12 @@ function App() {
         id = requestAnimationFrame(raf);
         return () => { cancelAnimationFrame(id); lenis.destroy(); lenisRef.current = null; };
     }, []);
-    const go = (id) => {
+    const go = (id, opts) => {
         try {
             window.history.pushState(null, '', '#' + id);
         }
         catch (e) { }
+        setPreset(opts || null);
         setPage(id);
         if (lenisRef.current)
             lenisRef.current.scrollTo(0, { immediate: true, force: true });
@@ -599,11 +656,11 @@ function App() {
     useEffect(() => { if (lenisRef.current)
         requestAnimationFrame(() => lenisRef.current && lenisRef.current.resize()); }, [page]);
     useReveal();
-    const View = { home: Home, about: About, activities: Activities, contact: Contact }[page];
+    const View = { home: Home, about: About, activities: Activities, 'account-opening': AccountOpening, contact: Contact }[page];
     return (React.createElement(React.Fragment, null,
         React.createElement(Navbar, { page: page, go: go }),
         React.createElement("main", { key: page },
-            React.createElement(View, { go: go })),
+            React.createElement(View, { go: go, preset: preset })),
         React.createElement(Footer, { page: page, go: go })));
 }
 ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App, null));

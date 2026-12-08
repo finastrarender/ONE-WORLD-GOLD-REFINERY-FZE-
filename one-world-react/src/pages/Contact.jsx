@@ -9,7 +9,7 @@ import CTA from '../components/CTA.jsx';
 import { PRODUCTS } from '../catalog.jsx';
 
 export default function Contact({ preset, quote = [], toggleQuote, setQuote, go }) {
-  const opts = ['Product Quotation', 'Trade Enquiry', 'Precious Metals Trading', 'Gold Refinery', 'Custom Product Request', 'Business Partnership', 'Document Request', 'General Enquiry'];
+  const opts = ['Account Opening', 'Product Quotation', 'Trade Enquiry', 'Precious Metals Trading', 'Gold Refinery', 'Custom Product Request', 'Business Partnership', 'Document Request', 'General Enquiry'];
   const start = (preset && preset.interest) || (quote.length ? 'Product Quotation' : 'General Enquiry');
   const [pick, setPick] = useState(opts.includes(start) ? start : 'General Enquiry');
   const items = quote.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);

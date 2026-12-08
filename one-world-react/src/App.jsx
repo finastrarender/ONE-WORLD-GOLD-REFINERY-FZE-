@@ -13,8 +13,9 @@ import Collections from './pages/Collections.jsx';
 import Accreditations from './pages/Accreditations.jsx';
 import Policies from './pages/Policies.jsx';
 import Contact from './pages/Contact.jsx';
+import AccountOpening from './pages/AccountOpening.jsx';
 
-const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, accreditations: Accreditations, policies: Policies, contact: Contact };
+const VIEWS = { home: Home, about: About, activities: Activities, products: Products, collections: Collections, accreditations: Accreditations, policies: Policies, 'account-opening': AccountOpening, contact: Contact };
 
 function loadQuote() {
   try { const v = JSON.parse(window.localStorage.getItem('owgr-quote') || '[]'); return Array.isArray(v) ? v.filter((id) => PRODUCTS.some((p) => p.id === id)) : []; } catch (e) { return []; }
