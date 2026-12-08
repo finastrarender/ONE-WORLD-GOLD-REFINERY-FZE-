@@ -42,8 +42,9 @@ const ACCOUNT_CHECKLIST = [
 ];
 
 const ACCOUNT_DOCUMENTS = [
-  { n: '08', title: 'Duly completed account opening form', document: 'Account Opening Form' },
-  { n: '09', title: 'Duly completed supply chain questionnaire', document: 'Supply Chain Questionnaire' }
+  { n: '08', title: 'Account opening form', document: 'Account Opening Form', file: 'documents/gerrha-account-opening-form.pdf' },
+  { n: '09', title: 'Supply chain questionnaire', document: 'Supply Chain Questionnaire', file: 'documents/gerrha-supply-chain-questionnaire.pdf' },
+  { n: '10', title: 'AML-CFT questionnaire', document: 'AML-CFT Questionnaire', file: 'documents/gerrha-aml-cft-questionnaire.pdf' }
 ];
 
 export default function AccountOpening({ go, scrollToId }) {
@@ -51,11 +52,6 @@ export default function AccountOpening({ go, scrollToId }) {
     interest: 'Account Opening',
     message: 'I would like to enquire about opening an account. Please advise me of the applicable application forms and due diligence requirements.'
   });
-  const requestDocument = (document) => go('contact', {
-    interest: 'Document Request',
-    message: `Please share the latest approved ${document}.`
-  });
-
   return (
     <>
       <PageHero
@@ -162,7 +158,7 @@ export default function AccountOpening({ go, scrollToId }) {
           <div className="section-head reveal">
             <Tag>Undertakings</Tag>
             <h2 className="h2">Documents to complete</h2>
-            <p className="lead">Request the current approved forms from our team before completing your account-opening documents.</p>
+            <p className="lead">Open the matching form or questionnaire below in a new tab.</p>
           </div>
           <div className="opening-documents-list">
             {ACCOUNT_DOCUMENTS.map((item) => (
@@ -170,9 +166,9 @@ export default function AccountOpening({ go, scrollToId }) {
                 <span className="opening-document-number">{item.n}</span>
                 <div className="opening-document-copy">
                   <h3 className="h3">{item.title}</h3>
-                  <p>Required account-opening document</p>
+                  <p>PDF document · Opens in a new tab</p>
                 </div>
-                <button className="btn btn-gold" onClick={() => requestDocument(item.document)}>Request {item.document}</button>
+                <a className="btn btn-gold" href={item.file} target="_blank" rel="noopener noreferrer" aria-label={`Open ${item.document} PDF`}>Open {item.document} {I.arrow}</a>
               </article>
             ))}
           </div>
