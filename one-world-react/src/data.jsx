@@ -10,7 +10,7 @@ export const BANNER_VIDEOS = {
   activities: 'videos/activities-hero.mp4',
   contact: 'videos/contact-hero.mp4',
   'account-opening': 'videos/about-hero.mp4',
-  brand: 'videos/about-hero.mp4',
+  brand: 'videos/gerrha-hero.mp4',
   products: 'hero-gold.mp4',
   collections: 'videos/activities-hero.mp4',
   'build-your-own': 'videos/activities-hero.mp4',
