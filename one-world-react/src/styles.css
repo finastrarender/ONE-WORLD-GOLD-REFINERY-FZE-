@@ -306,6 +306,8 @@ img{max-width:100%;display:block}
 .byo-catalog-grid,.byo-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .byo-product-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:border-color .2s,transform .2s}
 .byo-product-card:hover{transform:translateY(-3px);border-color:rgba(245,197,24,.35)}
+.byo-shape-choice{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.byo-shape-choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:18px}
 .byo-product-art{position:relative;display:flex;width:100%;min-height:220px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px 18px;border:0;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 70%,rgba(245,197,24,.12),transparent 62%),linear-gradient(145deg,#17150f,#090908);cursor:pointer}
 .byo-art-label,.byo-art-caption{color:#938d80;font-size:9px;letter-spacing:.13em}
 .byo-art-label{position:absolute;top:16px;left:18px}
@@ -313,11 +315,10 @@ img{max-width:100%;display:block}
 .byo-shape-preview{width:150px;height:108px;overflow:visible;color:#e2b735;fill:currentColor;stroke:rgba(255,241,185,.72);stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 8px 10px rgba(0,0,0,.32))}
 .byo-shape-preview.silver{color:#c4cbd3;stroke:rgba(255,255,255,.72)}
 .byo-shape-preview .byo-shape-cutout{fill:#11100d;stroke:rgba(255,244,197,.6)}
-.byo-product-copy{padding:20px 22px 22px}
+.byo-product-copy{display:flex;flex-direction:column;padding:20px 22px 22px}
 .byo-product-type{color:#a59e90;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 .byo-product-copy .h3{margin-top:8px;font-size:18px}
-.byo-product-copy p{min-height:42px;margin:8px 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
-.byo-product-copy .link-btn{display:inline-flex}
+.byo-shape-prompt{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--gold2);font-size:13px}
 .byo-catalogue-note{max-width:760px;margin:26px auto 0;color:#928c80;text-align:center;font-size:12px;line-height:1.6}
 .byo-detail-section{padding:132px 0 72px}
 .byo-back{margin-bottom:26px}

@@ -65,17 +65,18 @@ function ShapePreview({ shape, metal = 'Gold' }) {
 function ShapeCard({ shape, onView }) {
   return (
     <article className="byo-product-card">
-      <button className="byo-product-art" onClick={() => onView(shape.id)} aria-label={'View details: ' + shape.label}>
-        <span className="byo-art-label">DESIGN CONCEPT</span>
-        <ShapePreview shape={shape.id} />
-        <span className="byo-art-caption">Illustrative shape only</span>
+      <button className="byo-shape-choice" onClick={() => onView(shape.id)} aria-label={'Choose ' + shape.label}>
+        <span className="byo-product-art">
+          <span className="byo-art-label">DESIGN CONCEPT</span>
+          <ShapePreview shape={shape.id} />
+          <span className="byo-art-caption">Illustrative shape only</span>
+        </span>
+        <span className="byo-product-copy">
+          <span className="byo-product-type">Custom bullion design</span>
+          <span className="h3">{shape.label}</span>
+          <span className="byo-shape-prompt">Choose this shape {I.arrow}</span>
+        </span>
       </button>
-      <div className="byo-product-copy">
-        <span className="byo-product-type">Custom bullion design</span>
-        <h3 className="h3">{shape.label}</h3>
-        <p>{shape.blurb}</p>
-        <button className="link-btn" onClick={() => onView(shape.id)}>View details {I.arrow}</button>
-      </div>
     </article>
   );
 }
@@ -214,12 +215,12 @@ export default function BuildYourOwn({ go, scrollToId, customShapeId, onViewCust
           <div className="section-head reveal">
             <Tag>Custom shapes</Tag>
             <h2 className="h2">Choose a design to explore</h2>
-            <p className="lead">Select a shape to view its details and prepare an enquiry. Shape previews are illustrative concepts, not confirmed products.</p>
+            <p className="lead">Click a shape to open its details, choose your preferences and continue to the enquiry form.</p>
           </div>
           <div className="byo-catalog-grid">
             {CUSTOM_SHAPES.map((item) => <ShapeCard key={item.id} shape={item} onView={onViewCustomShape} />)}
           </div>
-          <p className="byo-catalogue-note">Metal, format, weight, production feasibility and availability are reviewed with our team before quotation.</p>
+          <p className="byo-catalogue-note">Shape previews are illustrative concepts. Metal, format, weight, production feasibility and availability are reviewed with our team before quotation.</p>
         </div>
       </section>
     </>
