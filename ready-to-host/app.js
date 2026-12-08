@@ -435,12 +435,6 @@ function Brand({ go }) {
         ['02', 'Precision', 'Careful assessment and disciplined processes across trading and refining.'],
         ['03', 'Partnership', 'Long-term commercial relationships built on reliability and mutual respect.']
     ];
-    const identity = [
-        ['01', 'Logo use', 'Use the approved One World logo artwork without redrawing or distorting it. Preserve clear space, legibility and contrast.', 'brand-logo'],
-        ['02', 'Colour palette', 'Charcoal provides a calm base; gold is an accent, balanced with warm ivory and muted neutrals for readable layouts.', 'brand-palette'],
-        ['03', 'Typography & voice', 'Use clear, readable type and direct, measured language. Keep product, process and compliance information factual.', 'brand-type'],
-        ['04', 'Pattern & heritage', 'Use subtle abstract geometry as a secondary detail. Cultural motifs should be authentic, approved and never borrowed from another refinery’s identity.', 'brand-pattern']
-    ];
     const applications = [
         ['01', 'Gold bars & products', 'Show accurate product details such as weight, metal and purity only when verified. Use real imagery that does not imply an unapproved One World product.'],
         ['02', 'Packaging', 'Keep packaging refined and practical, with clear brand identification and legible product information.'],
@@ -450,14 +444,6 @@ function Brand({ go }) {
         ['06', 'Campaign imagery', 'Choose honest, relevant imagery with clear context. Do not present illustrative or third-party photos as One World facilities or products.'],
         ['07', 'Implementation', 'Use approved master files, check colour contrast and legibility, and review layouts in digital and print formats before release.']
     ];
-    const identityCards = identity.map(([n, title, text, visual]) => React.createElement("article", { className: "brand-expression-card reveal", key: n },
-        React.createElement("div", { className: `brand-expression-visual ${visual}`, "aria-hidden": "true" },
-            visual === 'brand-logo' && React.createElement("img", { src: "images/one-world-logo-light.svg", alt: "" }),
-            visual === 'brand-palette' && React.createElement(React.Fragment, null, React.createElement("i", null), React.createElement("i", null), React.createElement("i", null), React.createElement("i", null)),
-            visual === 'brand-type' && React.createElement(React.Fragment, null, React.createElement("b", null, "Aa"), React.createElement("span", null, "Clear at every size"))),
-        React.createElement("span", { className: "brand-number" }, n),
-        React.createElement("h3", { className: "h3" }, title),
-        React.createElement("p", null, text)));
     const applicationCards = applications.map(([n, title, text]) => React.createElement("article", { className: "brand-application-card reveal", key: n },
         React.createElement("span", { className: "brand-number" }, n),
         React.createElement("h3", { className: "h3" }, title),
@@ -486,13 +472,6 @@ function Brand({ go }) {
                     React.createElement("span", { className: "brand-number" }, n),
                     React.createElement("h3", { className: "h3" }, title),
                     React.createElement("p", null, text)))))),
-        React.createElement("section", { className: "section brand-expression" },
-            React.createElement("div", { className: "wrap" },
-                React.createElement("div", { className: "section-head reveal" },
-                    React.createElement(Tag, null, "Identity standards"),
-                    React.createElement("h2", { className: "h2" }, "A consistent visual foundation"),
-                    React.createElement("p", { className: "lead" }, "Logo, colour, type and supporting patterns work together to make the brand recognizable and clear.")),
-                React.createElement("div", { className: "brand-expression-grid" }, identityCards))),
         React.createElement("section", { className: "section brand-applications" },
             React.createElement("div", { className: "wrap" },
                 React.createElement("div", { className: "section-head reveal" },

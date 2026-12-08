@@ -8,13 +8,6 @@ const VALUES = [
   { n: '03', title: 'Partnership', text: 'Long-term commercial relationships built on reliability and mutual respect.' }
 ];
 
-const IDENTITY_GUIDANCE = [
-  { n: '01', title: 'Logo use', text: 'Use the approved One World logo artwork without redrawing or distorting it. Preserve clear space, legibility and contrast.', visual: 'brand-logo' },
-  { n: '02', title: 'Colour palette', text: 'Charcoal provides a calm base; gold is an accent, balanced with warm ivory and muted neutrals for readable layouts.', visual: 'brand-palette' },
-  { n: '03', title: 'Typography & voice', text: 'Use clear, readable type and direct, measured language. Keep product, process and compliance information factual.', visual: 'brand-type' },
-  { n: '04', title: 'Pattern & heritage', text: 'Use subtle abstract geometry as a secondary detail. Cultural motifs should be authentic, approved and never borrowed from another refinery’s identity.', visual: 'brand-pattern' }
-];
-
 const APPLICATIONS = [
   { n: '01', title: 'Gold bars & products', text: 'Show accurate product details such as weight, metal and purity only when verified. Use real imagery that does not imply an unapproved One World product.' },
   { n: '02', title: 'Packaging', text: 'Keep packaging refined and practical, with clear brand identification and legible product information.' },
@@ -66,30 +59,6 @@ export default function Brand({ go }) {
                 <span className="brand-number">{value.n}</span>
                 <h3 className="h3">{value.title}</h3>
                 <p>{value.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section brand-expression">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <Tag>Identity standards</Tag>
-            <h2 className="h2">A consistent visual foundation</h2>
-            <p className="lead">Logo, colour, type and supporting patterns work together to make the brand recognizable and clear.</p>
-          </div>
-          <div className="brand-expression-grid">
-            {IDENTITY_GUIDANCE.map((item) => (
-              <article className="brand-expression-card reveal" key={item.n}>
-                <div className={`brand-expression-visual ${item.visual}`} aria-hidden="true">
-                  {item.visual === 'brand-logo' && <img src="images/one-world-logo-light.svg" alt="" />}
-                  {item.visual === 'brand-palette' && <><i></i><i></i><i></i><i></i></>}
-                  {item.visual === 'brand-type' && <><b>Aa</b><span>Clear at every size</span></>}
-                </div>
-                <span className="brand-number">{item.n}</span>
-                <h3 className="h3">{item.title}</h3>
-                <p>{item.text}</p>
               </article>
             ))}
           </div>

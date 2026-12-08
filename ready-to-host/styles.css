@@ -225,22 +225,9 @@ img{max-width:100%;display:block}
 .brand-photo-figure figcaption a{color:var(--gold2);text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .brand-values{padding-top:40px}
 .brand-value-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.brand-expression-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.brand-value-card,.brand-expression-card{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.brand-value-card{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .brand-number{display:block;margin-bottom:24px;color:var(--gold);font-size:12px;letter-spacing:.12em}
-.brand-value-card p,.brand-expression-card p{margin:10px 0 0;color:var(--muted);font-size:14px}
-.brand-expression-card{padding:18px 18px 26px}
-.brand-expression-visual{height:170px;margin-bottom:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#10100e}
-.brand-logo img{width:78%;height:auto}
-.brand-palette{gap:10px;padding:20px}
-.brand-palette i{width:40px;height:72px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:#11100d}
-.brand-palette i:nth-child(2){background:#e8b82f}
-.brand-palette i:nth-child(3){background:#eee9dc}
-.brand-palette i:nth-child(4){background:#9c978c}
-.brand-type{flex-direction:column;gap:2px;background:linear-gradient(145deg,#17140c,#090908)}
-.brand-type b{font-family:"Instrument Serif",Georgia,serif;font-size:72px;line-height:1;color:var(--gold2);font-weight:400}
-.brand-type span{color:#cfc9bb;font-size:12px;letter-spacing:.06em}
-.brand-pattern{background-color:#0d0c0a;background-image:repeating-linear-gradient(45deg,transparent 0 18px,rgba(245,197,24,.12) 19px,transparent 20px 38px),repeating-linear-gradient(-45deg,transparent 0 18px,rgba(245,197,24,.08) 19px,transparent 20px 38px)}
+.brand-value-card p{margin:10px 0 0;color:var(--muted);font-size:14px}
 .brand-application-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .brand-application-card{padding:26px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .brand-application-card p{margin:10px 0 0;color:var(--muted);font-size:14px}
@@ -327,7 +314,7 @@ img{max-width:100%;display:block}
   .opening-intro{position:relative;top:0}
   .opening-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}
   .brand-cta-inner{align-items:flex-start;flex-direction:column;padding:32px}
-  .brand-value-grid,.brand-expression-grid,.brand-application-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-value-grid,.brand-application-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stats{grid-template-columns:1fr 1fr}
   .stat:nth-child(3){border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
@@ -342,7 +329,7 @@ img{max-width:100%;display:block}
   .opening-document .btn{grid-column:2;justify-self:start}
   .brand-photo-figure img{height:240px}
   .brand-photo-figure figcaption{align-items:flex-start;flex-direction:column}
-  .brand-value-grid,.brand-expression-grid,.brand-application-grid{grid-template-columns:1fr}
+  .brand-value-grid,.brand-application-grid{grid-template-columns:1fr}
   .section{padding:84px 0}
   .hero{padding:150px 0 90px}
   .showcase{height:360px}
