@@ -111,7 +111,6 @@ export default function Accreditations({ go }) {
           <div className="hero-actions">
             <Link to="contact" go={go} className="btn btn-gold">{I.spark}Contact Our Team</Link>
           </div>
-          <div className="coin" aria-hidden="true"><div>Au</div></div>
         </div>
       </section>
     </>

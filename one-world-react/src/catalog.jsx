@@ -103,8 +103,7 @@ export const CERTIFICATES = [
   // Add verified certificates here to display the certification section.
 ];
 export const MEMBERSHIPS = [
-  { name: '[Membership or approval]', org: '[Organisation]', status: '[Member / Approved / Accredited]' },
-  { name: '[Membership or approval]', org: '[Organisation]', status: '[Member / Approved / Accredited]' }
+  // Add verified memberships here to display the recognition section.
 ];
 
 export const QUALITY_FOCUS = [
